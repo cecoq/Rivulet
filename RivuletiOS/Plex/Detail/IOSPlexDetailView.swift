@@ -35,13 +35,17 @@ struct IOSPlexDetailView: View {
         GeometryReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
+                    // Like the Home hero, the header art reaches sideways under iPhone Duo's
+                    // status side bar: its inset would otherwise lay the art short of the edge.
                     IOSPlexDetailHeader(
                         item: shown,
                         detail: detail,
                         playTarget: playTarget,
                         isLoading: detail == nil && error == nil,
-                        size: CGSize(width: proxy.size.width, height: proxy.size.height + proxy.safeAreaInsets.top)
+                        size: CGSize(width: proxy.size.width + proxy.safeAreaInsets.leading + proxy.safeAreaInsets.trailing, height: proxy.size.height + proxy.safeAreaInsets.top)
                     )
+                    .padding(.leading, -proxy.safeAreaInsets.leading)
+                    .padding(.trailing, -proxy.safeAreaInsets.trailing)
                     if detail == nil, let error {
                         IOSPlexErrorView(title: "Couldn't Load", message: error) { await load() }
                     } else {

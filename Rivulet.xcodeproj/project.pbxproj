@@ -1404,6 +1404,8 @@
 				kind = exactVersion;
 				version = 9.17.1;
 			};
+			traits = (
+			);
 		};
 		B2000020AAAA000000000001 /* XCRemoteSwiftPackageReference "AetherEngine" */ = {
 			isa = XCRemoteSwiftPackageReference;

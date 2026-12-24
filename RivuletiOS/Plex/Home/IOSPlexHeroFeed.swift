@@ -34,12 +34,15 @@ struct IOSPlexHeroFeed<Below: View>: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 30) {
                     if hero {
-                        // The scroll view keeps the top safe area (so pull to refresh sits below the bar);
-                        // only the hero reaches up under it.
+                        // The scroll view keeps the safe area (so pull to refresh sits below the bar);
+                        // only the hero reaches under it — up, and sideways under iPhone Duo's status
+                        // side bar, whose inset the stack would otherwise lay the hero short of.
                         IOSPlexHomeHero(items: heroItems, size: fullSize(proxy), bleed: proxy.safeAreaInsets,
                                         selection: $heroSelection,
                                         onPageShown: toldLaunch ? nil : { _ = shownHeroPages.insert($0) })
                             .padding(.top, -proxy.safeAreaInsets.top)
+                            .padding(.leading, -proxy.safeAreaInsets.leading)
+                            .padding(.trailing, -proxy.safeAreaInsets.trailing)
                     }
                     ForEach(banners) { IOSServerFailureBanner(failure: $0) }
                     if showsYearInReview, !rows.contains(where: { $0.id == browse.continueWatchingHub?.id }) {
