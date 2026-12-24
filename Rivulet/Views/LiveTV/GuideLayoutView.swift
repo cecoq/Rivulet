@@ -42,7 +42,7 @@ struct GuideLayoutView: View {
     /// Tabs that lead the bar regardless of source order, in this order. A list
     /// the user curated outranks a source's own grouping — burying "Favourites"
     /// under F is the kind of correctness that reads as a bug.
-    private static let pinnedGroups = [favouritesTab]
+    nonisolated private static let pinnedGroups = [favouritesTab]
 
     /// Source tabs, by name, for a combined guide of two or more sources.
     /// Sources that share a name share a tab.

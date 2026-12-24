@@ -1597,23 +1597,27 @@ final class UniversalPlayerViewModel: ObservableObject, WatchTogetherPlayer {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            guard let self else { return }
-            // Before the Aether early-return: a torn-down engine reports buffering
-            // forever, and the watchdog must not wake it. Hopped because the
-            // closure is not statically isolated.
-            Task { @MainActor [weak self] in
-                self?.cancelAetherStallWatchdog()
-            }
-            // HLS route only: AetherPlayer handles background itself, and pausing
-            // here would make a watching user return paused.
-            if self.aetherPlayer != nil { return }
-            if self.playbackState == .playing {
-                self.pausedDueToAppInactive = true
-                print("[Player] App entering background — pausing")
-                Task { @MainActor in
-                    // Not `pause()`: going to the background is this device's business, not a room's.
-                    self.activePlayer_pause()
-                    self.showControlsTemporarily()
+            // Delivered on `.main` (queue: .main), but the block is not statically
+            // isolated; the body is main-thread work by construction.
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                // Before the Aether early-return: a torn-down engine reports
+                // buffering forever, and the watchdog must not wake it.
+                Task { @MainActor [weak self] in
+                    self?.cancelAetherStallWatchdog()
+                }
+                // HLS route only: AetherPlayer handles background itself, and
+                // pausing here would make a watching user return paused.
+                if self.aetherPlayer != nil { return }
+                if self.playbackState == .playing {
+                    self.pausedDueToAppInactive = true
+                    print("[Player] App entering background — pausing")
+                    Task { @MainActor in
+                        // Not `pause()`: going to the background is this device's
+                        // business, not a room's.
+                        self.activePlayer_pause()
+                        self.showControlsTemporarily()
+                    }
                 }
             }
         }
@@ -1641,13 +1645,16 @@ final class UniversalPlayerViewModel: ObservableObject, WatchTogetherPlayer {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            guard let self else { return }
-            if self.pausedDueToAppInactive {
-                self.pausedDueToAppInactive = false
-            }
-            // The foreground reload rebuffers by design.
-            Task { @MainActor [weak self] in
-                self?.stallTracker.noteSeekOrLoad(at: Date())
+            // Delivered on `.main` (queue: .main); see the background observer.
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                if self.pausedDueToAppInactive {
+                    self.pausedDueToAppInactive = false
+                }
+                // The foreground reload rebuffers by design.
+                Task { @MainActor [weak self] in
+                    self?.stallTracker.noteSeekOrLoad(at: Date())
+                }
             }
         }
     }
@@ -5593,16 +5600,19 @@ final class UniversalPlayerViewModel: ObservableObject, WatchTogetherPlayer {
         guard !isRailPanelOpen else { return }
         controlsTimer?.invalidate()
         controlsTimer = Timer.scheduledTimer(withTimeInterval: controlsHideDelay, repeats: false) { [weak self] _ in
-            guard let self else { return }
-            let mayHide = self.playbackState == .playing
-                || (self.playbackState == .paused && !Self.pauseScreenEnabled && !self.isScrubbing)
-            Task { @MainActor [weak self] in
-                guard let self, mayHide else { return }
-                // Re-check at FIRE time: a panel can open after the timer was
-                // already armed. The arm-time guard alone leaves that timer running.
-                guard !self.isRailPanelOpen else { return }
-                withAnimation(.easeOut(duration: 0.3)) {
-                    self.showControls = false
+            // Scheduled from the main run loop, so it always fires there.
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                let mayHide = self.playbackState == .playing
+                    || (self.playbackState == .paused && !Self.pauseScreenEnabled && !self.isScrubbing)
+                Task { @MainActor [weak self] in
+                    guard let self, mayHide else { return }
+                    // Re-check at FIRE time: a panel can open after the timer was
+                    // already armed. The arm-time guard alone leaves that timer running.
+                    guard !self.isRailPanelOpen else { return }
+                    withAnimation(.easeOut(duration: 0.3)) {
+                        self.showControls = false
+                    }
                 }
             }
         }
@@ -5614,7 +5624,8 @@ final class UniversalPlayerViewModel: ObservableObject, WatchTogetherPlayer {
         compatibilityNotice = notice
         compatibilityNoticeTimer?.invalidate()
         compatibilityNoticeTimer = Timer.scheduledTimer(withTimeInterval: seconds, repeats: false) { [weak self] _ in
-            self?.compatibilityNotice = nil
+            // Scheduled from the main run loop, so it always fires there.
+            MainActor.assumeIsolated { self?.compatibilityNotice = nil }
         }
     }
 

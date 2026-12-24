@@ -80,7 +80,7 @@ final class MusicLibraryViewController: UIViewController {
         withObservationTracking {
             _ = MusicProviderRegistry.shared.generation
         } onChange: { [weak self] in
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
                 self?.loadGenres()
                 self?.browse.refresh()
                 self?.observeAccount()

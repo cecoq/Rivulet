@@ -26,11 +26,17 @@ private struct RecommendationResult: Codable {
 }
 
 actor PersonalizedRecommendationService {
-    static let shared = PersonalizedRecommendationService()
+    @MainActor static let shared = PersonalizedRecommendationService()
 
-    private let networkManager = PlexNetworkManager.shared
-    private let dataStore = PlexDataStore.shared
-    private let authManager = PlexAuthManager.shared
+    private let networkManager: PlexNetworkManager
+    private let dataStore: PlexDataStore
+    private let authManager: PlexAuthManager
+
+    @MainActor init() {
+        networkManager = PlexNetworkManager.shared
+        dataStore = PlexDataStore.shared
+        authManager = PlexAuthManager.shared
+    }
 
     private struct CacheKey: Hashable {
         let contentType: RecommendationContentType

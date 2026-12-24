@@ -468,7 +468,7 @@ extension M3UParser.ParsedChannel {
     }
 }
 
-extension XMLTVParser.ParsedProgram {
+nonisolated extension XMLTVParser.ParsedProgram {
     /// Convert to UnifiedProgram
     func toUnifiedProgram(unifiedChannelId: String) -> UnifiedProgram {
         // Create unique ID from channel and start time

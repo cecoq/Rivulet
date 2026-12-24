@@ -78,5 +78,5 @@ final class MacLaunchSplashView: NSView {
 extension EnvironmentValues {
     /// Home's hero has its first artwork on screen, or there is no hero to wait for: the
     /// launch splash may leave (`LaunchSplashGate.heroIsReady`).
-    @Entry var macLaunchHeroReady: () -> Void = {}
+    @Entry var macLaunchHeroReady: MacAction<Void> = MacAction { _ in }
 }

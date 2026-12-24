@@ -161,7 +161,7 @@ actor EmbyLiveTVProvider: LiveTVProvider {
     }
 
     /// `2026-11-04T13:52:12Z`; the server reads UTC.
-    private static func queryDate(_ date: Date) -> String { date.formatted(Date.ISO8601FormatStyle()) }
+    nonisolated private static func queryDate(_ date: Date) -> String { date.formatted(Date.ISO8601FormatStyle()) }
 
     private func channelItemID(_ channel: UnifiedChannel) -> String {
         String(channel.id.dropFirst("\(sourceType.rawValue):\(sourceId):".count))

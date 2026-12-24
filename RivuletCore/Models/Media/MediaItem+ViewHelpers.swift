@@ -12,7 +12,7 @@
 
 import Foundation
 
-extension MediaItem {
+nonisolated extension MediaItem {
     // MARK: - Watch State Helpers
 
     /// True when the item has been started but not finished.

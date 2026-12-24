@@ -5,14 +5,14 @@ import Foundation
 
 /// Audio and subtitle picks as server stream ids (Plex's, or a provider's through the shim),
 /// which survive a route change. A nil field leaves the server's choice alone.
-struct TrackPicks: Equatable, Sendable {
+nonisolated struct TrackPicks: Equatable, Sendable {
     var audio: Int?
     var subtitle: SubtitlePick?
 }
 
 /// A subtitle pick. Off is its own case because Jellyfin and Emby number a real stream 0;
 /// each server's wire form for Off is applied only where the request is built.
-enum SubtitlePick: Equatable, Sendable {
+nonisolated enum SubtitlePick: Equatable, Sendable {
     case off
     case track(Int)
 

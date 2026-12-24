@@ -161,7 +161,7 @@ extension DownloadRules {
     }
 
     /// The whole file's size from a response: a range answer's total, else a full answer's length.
-    static func totalLength(status: Int, contentRange: String?, contentLength: Int64) -> Int64? {
+    nonisolated static func totalLength(status: Int, contentRange: String?, contentLength: Int64) -> Int64? {
         if let total = contentRange?.split(separator: "/").last.flatMap({ Int64($0) }) { return total }
         return status == 200 && contentLength > 0 ? contentLength : nil
     }

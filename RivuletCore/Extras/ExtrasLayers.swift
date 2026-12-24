@@ -473,10 +473,20 @@ enum ExtrasSound {
         let engine = AVAudioEngine()
         let player = AVAudioPlayerNode()
         engine.attach(player)
-        engine.connect(player, to: engine.mainMixerNode, format: format)
+        // connect(_:to:format:) and play() deprecated in 27.0 in favour of error-throwing
+        // variants; take the new ones on 27+, keep the old ones for older runtimes.
+        if #available(macOS 27.0, iOS 27.0, tvOS 27.0, *) {
+            _ = try? engine.connectNode(player, to: engine.mainMixerNode, format: format)
+        } else {
+            engine.connect(player, to: engine.mainMixerNode, format: format)
+        }
         guard (try? engine.start()) != nil else { return }
         player.scheduleBuffer(buffer)
-        player.play()
+        if #available(macOS 27.0, iOS 27.0, tvOS 27.0, *) {
+            _ = try? player.playAudio()
+        } else {
+            player.play()
+        }
         self.engine = engine
         Task {
             try? await Task.sleep(for: .seconds(1))

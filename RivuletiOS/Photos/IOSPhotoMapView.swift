@@ -72,7 +72,8 @@ struct IOSPhotoMapView: View {
         let items = members.sorted { ($0.date ?? .distantPast) > ($1.date ?? .distantPast) }
         let memory = PhotoMemory(kind: .map, title: library.title, cover: items.first, content: .items(items))
         guard items.count == 1, let item = items.first else { group = memory; return }
-        let listing = PhotoListing(folder: nil, source: memory.source(over: PhotoListing.source(for: library)))
+        let base: PhotoListing.Source = PhotoListing.source(for: library)
+        let listing = PhotoListing(folder: nil, source: memory.source(over: base))
         let model = PhotoListingModel(listing: listing)
         listing.loadFirst()
         viewing = Viewing(model: model, item: item)

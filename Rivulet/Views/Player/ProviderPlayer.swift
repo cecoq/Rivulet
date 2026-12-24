@@ -63,8 +63,9 @@ enum ProviderPlayer {
                 explicitStartOffset = nil  // an offset names a time in one title, not in a show
             }
             // The loading screen's art, fetched while the stream is resolved.
+            let targetSnapshot = target
             async let loadingImages = HeroBackdropResolver.shared.playerLoadingImages(
-                for: target.heroBackdropRequest())
+                for: targetSnapshot.heroBackdropRequest())
             // Another Plex server's item takes the full Plex player with its own
             // server: markers, transcode fallback, content filter, BIF (#87).
             if let plex = provider as? PlexProvider {

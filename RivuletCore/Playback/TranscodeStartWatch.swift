@@ -20,11 +20,27 @@ nonisolated enum TranscodeStartWatch {
         }
         let loaded = item.loadedTimeRanges.first.map { String(format: "%.1f", $0.timeRangeValue.duration.seconds) } ?? "0"
         let size = item.presentationSize
-        let error = item.errorLog()?.events.last.map { "\($0.errorStatusCode) \($0.errorComment ?? "")" } ?? "none"
+        // The sync errorLog()/accessLog() getters deprecated in 27.0 in favour of async
+        // fetches; take the new ones on 27+, keep the getters for older runtimes.
+        let errorText: String
+        let segmentCount: Int
+        if #available(macOS 27.0, iOS 27.0, tvOS 27.0, *) {
+            let errorLog = await withCheckedContinuation { cont in
+                item.fetchErrorLog { cont.resume(returning: $0) }
+            }
+            let accessLog = await withCheckedContinuation { cont in
+                item.fetchAccessLog { cont.resume(returning: $0) }
+            }
+            errorText = errorLog?.events.last.map { "\($0.errorStatusCode) \($0.errorComment ?? "")" } ?? "none"
+            segmentCount = accessLog?.events.last?.numberOfMediaRequests ?? 0
+        } else {
+            errorText = item.errorLog()?.events.last.map { "\($0.errorStatusCode) \($0.errorComment ?? "")" } ?? "none"
+            segmentCount = item.accessLog()?.events.last?.numberOfMediaRequests ?? 0
+        }
         return "status=\(item.status.rawValue) rate=\(player.rate) waiting=\(player.reasonForWaitingToPlay?.rawValue ?? "none")"
             + " at=\(String(format: "%.1f", item.currentTime().seconds))s loaded=\(loaded)s"
             + " video=\(Int(size.width))x\(Int(size.height)) tracks=[\(tracks.joined(separator: ", "))]"
-            + " segments=\(item.accessLog()?.events.last?.numberOfMediaRequests ?? 0) error=\(error)"
+            + " segments=\(segmentCount) error=\(errorText)"
     }
 
     private static func fourCC(_ code: FourCharCode) -> String {

@@ -34,7 +34,11 @@ final class CarouselMorphController {
         // stop the animator (a UIViewPropertyAnimator released while .active
         // aborts the app in dealloc).
         displayLink?.invalidate()
-        if animator?.state == .active { animator?.stopAnimation(true) }
+        // UIViewPropertyAnimator teardown must happen on the main actor; the
+        // deinit's isolation isn't statically known, but release is main-thread here.
+        MainActor.assumeIsolated {
+            if animator?.state == .active { animator?.stopAnimation(true) }
+        }
     }
 
     init(

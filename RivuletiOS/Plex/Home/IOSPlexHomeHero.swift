@@ -26,7 +26,7 @@ struct IOSPlexHomeHero: View {
     @State private var holdsPage = false
 
     /// Share of the page travel the artwork lags behind, as in `PreviewCarouselLayout`.
-    private static let parallax: CGFloat = 0.3
+    nonisolated private static let parallax: CGFloat = 0.3
 
     private var isWide: Bool { size.width > size.height }
     private var pageWidth: CGFloat { Self.pageWidth(size.width, bleed: bleed) }
@@ -113,7 +113,7 @@ struct IOSPlexHomeHero: View {
                     ForEach(items) { item in
                         // Pages take the pager's own width, so they always match its paging step.
                         IOSItemArtwork(item: item, kind: .backdrop, width: pageWidth, aspectRatio: 16 / 9, swapsTitledBackdrop: true)
-                            .environment(\.onArtworkShown, onPageShown.map { report in { report(item.id) } })
+                            .environment(\.onArtworkShown, onPageShown.map { report in IOSAction { report(item.id) } })
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .clipped()
                             .visualEffect { content, proxy in

@@ -57,7 +57,8 @@ final class LaunchSplashGate: ObservableObject {
     private var timeout: Task<Void, Never>?
     private var cancellables = Set<AnyCancellable>()
 
-    init(browse: BrowseStore, profiles: PlexUserProfileManager = .shared) {
+    init(browse: BrowseStore, profiles: PlexUserProfileManager? = nil) {
+        let profiles = profiles ?? .shared
         self.browse = browse
         self.profiles = profiles
         isFinished = !LaunchSplashAnimation.isWanted

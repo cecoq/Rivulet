@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 100;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -13,13 +13,13 @@
 		A7F159552F04124A001B2177 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = A7F159542F04124A001B2177 /* Sentry */; };
 		B2000001AAAA000000000001 /* AetherEngine in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000001 /* AetherEngine */; };
 		B2000001AAAA000000000002 /* Libass in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000002 /* Libass */; };
+		B2000001AAAA000000000003 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000003 /* FluidAudio */; };
 		B2000001AAAA000000000004 /* SwiftDraw in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000004 /* SwiftDraw */; };
 		B2000001AAAA000000000005 /* OpenWatchParty in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000005 /* OpenWatchParty */; };
-		B30000240000000000000024 /* OpenWatchParty in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000005 /* OpenWatchParty */; };
-		B2000001AAAA000000000003 /* FluidAudio in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000003 /* FluidAudio */; };
 		B30000190000000000000019 /* AetherEngine in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000001 /* AetherEngine */; };
 		B30000210000000000000021 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = A7F159542F04124A001B2177 /* Sentry */; };
 		B30000220000000000000022 /* SwiftDraw in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000004 /* SwiftDraw */; };
+		B30000240000000000000024 /* OpenWatchParty in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000005 /* OpenWatchParty */; };
 		C40000010000000000000001 /* AssetPackExtension.appex in Embed ExtensionKit Extensions */ = {isa = PBXBuildFile; fileRef = C40000020000000000000002 /* AssetPackExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D5000001000000000000000A /* AetherEngine in Frameworks */ = {isa = PBXBuildFile; productRef = B2000010AAAA000000000001 /* AetherEngine */; };
 		D5000001000000000000000B /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = A7F159542F04124A001B2177 /* Sentry */; };
@@ -49,15 +49,27 @@
 			remoteGlobalIDString = C40000040000000000000004;
 			remoteInfo = AssetPackExtension;
 		};
-		E60100000000000000000003 = {isa = PBXContainerItemProxy; containerPortal = A72E03D22EDA297D003A73DA; proxyType = 1; remoteGlobalIDString = B30000040000000000000004; remoteInfo = "Rivulet iOS"; };
-		E60200000000000000000003 = {isa = PBXContainerItemProxy; containerPortal = A72E03D22EDA297D003A73DA; proxyType = 1; remoteGlobalIDString = D50000040000000000000004; remoteInfo = "Rivulet Mac"; };
+		E60100000000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A72E03D22EDA297D003A73DA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B30000040000000000000004;
+			remoteInfo = "Rivulet iOS";
+		};
+		E60200000000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A72E03D22EDA297D003A73DA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D50000040000000000000004;
+			remoteInfo = "Rivulet Mac";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
 		A70B44472F05AF3200DEF5ED /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			dstPath = "";
-			dstSubfolderSpec = 13;
+			dstSubfolder = PlugIns;
 			files = (
 				A70B44422F05AF3200DEF5ED /* TopShelfExtension.appex in Embed Foundation Extensions */,
 			);
@@ -66,7 +78,7 @@
 		C40000050000000000000005 /* Embed ExtensionKit Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			dstPath = "$(EXTENSIONS_FOLDER_PATH)";
-			dstSubfolderSpec = 16;
+			dstSubfolder = Product;
 			files = (
 				C40000010000000000000001 /* AssetPackExtension.appex in Embed ExtensionKit Extensions */,
 			);
@@ -186,7 +198,11 @@
 			path = RivuletMac;
 			sourceTree = "<group>";
 		};
-		E60000000000000000000001 /* NativePlaybackTests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = NativePlaybackTests; sourceTree = "<group>"; };
+		E60000000000000000000001 /* NativePlaybackTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = NativePlaybackTests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -236,8 +252,16 @@
 				D5000001000000000000000D /* OpenWatchParty in Frameworks */,
 			);
 		};
-		E60100000000000000000006 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		E60200000000000000000006 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		E60100000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		E60200000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -411,8 +435,8 @@
 			buildRules = (
 			);
 			fileSystemSynchronizedGroups = (
-				D50000020000000000000002 /* RivuletMac */,
 				B30000200000000000000020 /* RivuletCore */,
+				D50000020000000000000002 /* RivuletMac */,
 			);
 			name = "Rivulet Mac";
 			packageProductDependencies = (
@@ -426,29 +450,47 @@
 			productType = "com.apple.product-type.application";
 		};
 		E60100000000000000000001 /* RivuletiOSPlaybackTests */ = {
-            isa = PBXNativeTarget;
-            buildConfigurationList = E60100000000000000000008;
-            buildPhases = (E60100000000000000000005, E60100000000000000000006, E60100000000000000000007);
-            buildRules = ();
-            dependencies = (E60100000000000000000004);
-            fileSystemSynchronizedGroups = (E60000000000000000000001);
-            name = RivuletiOSPlaybackTests;
-            productName = RivuletiOSPlaybackTests;
-            productReference = E60100000000000000000002;
-            productType = "com.apple.product-type.bundle.unit-test";
-        };
+			isa = PBXNativeTarget;
+			buildConfigurationList = E60100000000000000000008 /* Build configuration list for PBXNativeTarget "RivuletiOSPlaybackTests" */;
+			buildPhases = (
+				E60100000000000000000005 /* Sources */,
+				E60100000000000000000006 /* Frameworks */,
+				E60100000000000000000007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E60100000000000000000004 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E60000000000000000000001 /* NativePlaybackTests */,
+			);
+			name = RivuletiOSPlaybackTests;
+			productName = RivuletiOSPlaybackTests;
+			productReference = E60100000000000000000002 /* RivuletiOSPlaybackTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		E60200000000000000000001 /* RivuletMacPlaybackTests */ = {
-            isa = PBXNativeTarget;
-            buildConfigurationList = E60200000000000000000008;
-            buildPhases = (E60200000000000000000005, E60200000000000000000006, E60200000000000000000007);
-            buildRules = ();
-            dependencies = (E60200000000000000000004);
-            fileSystemSynchronizedGroups = (E60000000000000000000001);
-            name = RivuletMacPlaybackTests;
-            productName = RivuletMacPlaybackTests;
-            productReference = E60200000000000000000002;
-            productType = "com.apple.product-type.bundle.unit-test";
-        };
+			isa = PBXNativeTarget;
+			buildConfigurationList = E60200000000000000000008 /* Build configuration list for PBXNativeTarget "RivuletMacPlaybackTests" */;
+			buildPhases = (
+				E60200000000000000000005 /* Sources */,
+				E60200000000000000000006 /* Frameworks */,
+				E60200000000000000000007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E60200000000000000000004 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E60000000000000000000001 /* NativePlaybackTests */,
+			);
+			name = RivuletMacPlaybackTests;
+			productName = RivuletMacPlaybackTests;
+			productReference = E60200000000000000000002 /* RivuletMacPlaybackTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -457,7 +499,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 2620;
-				LastUpgradeCheck = 2620;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					A70B44382F05AF3200DEF5ED = {
 						CreatedOnToolsVersion = 26.2;
@@ -472,11 +514,11 @@
 					B30000040000000000000004 = {
 						CreatedOnToolsVersion = 26.5;
 					};
-					D50000040000000000000004 = {
-						CreatedOnToolsVersion = 27.2;
-					};
 					C40000040000000000000004 = {
 						CreatedOnToolsVersion = 27.1;
+					};
+					D50000040000000000000004 = {
+						CreatedOnToolsVersion = 27.2;
 					};
 				};
 			};
@@ -551,8 +593,16 @@
 			files = (
 			);
 		};
-		E60100000000000000000007 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		E60200000000000000000007 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		E60100000000000000000007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		E60200000000000000000007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
@@ -561,7 +611,10 @@
 			alwaysOutOfDate = 1;
 			name = "Upload dSYMs to Sentry";
 			shellPath = /bin/sh;
-			shellScript = "\"${SRCROOT}/Scripts/sentry-upload-dsyms.sh\"\n";
+			shellScript = (
+				"\"${SRCROOT}/Scripts/sentry-upload-dsyms.sh\"",
+				"",
+			);
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -596,8 +649,16 @@
 			files = (
 			);
 		};
-		E60100000000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		E60200000000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		E60100000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		E60200000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -616,8 +677,16 @@
 			target = C40000040000000000000004 /* AssetPackExtension */;
 			targetProxy = C40000030000000000000003 /* PBXContainerItemProxy */;
 		};
-		E60100000000000000000004 = {isa = PBXTargetDependency; target = B30000040000000000000004; targetProxy = E60100000000000000000003; };
-		E60200000000000000000004 = {isa = PBXTargetDependency; target = D50000040000000000000004; targetProxy = E60200000000000000000003; };
+		E60100000000000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B30000040000000000000004 /* Rivulet iOS */;
+			targetProxy = E60100000000000000000003 /* PBXContainerItemProxy */;
+		};
+		E60200000000000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D50000040000000000000004 /* Rivulet Mac */;
+			targetProxy = E60200000000000000000003 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -807,6 +876,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -871,6 +941,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -1118,7 +1189,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = ZHB786H6YN;
+				DEVELOPMENT_TEAM = A9RCEB5QS2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -1154,7 +1225,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = ZHB786H6YN;
+				DEVELOPMENT_TEAM = A9RCEB5QS2;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_INCOMING_NETWORK_CONNECTIONS = NO;
@@ -1182,70 +1253,72 @@
 			};
 			name = Release;
 		};
-		E60100000000000000000009 = {
-            isa = XCBuildConfiguration;
-            buildSettings = {
-                BUNDLE_LOADER = "$(TEST_HOST)";
-                GENERATE_INFOPLIST_FILE = YES;
-                PRODUCT_BUNDLE_IDENTIFIER = com.gstudios.RivuletiOSPlaybackTests;
-                PRODUCT_NAME = "$(TARGET_NAME)";
-                SDKROOT = iphoneos;
-                IPHONEOS_DEPLOYMENT_TARGET = 26.0; TARGETED_DEVICE_FAMILY = "1,2";
-                SWIFT_VERSION = 6.0;
-                SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-                SWIFT_APPROACHABLE_CONCURRENCY = YES;
-                TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rivulet iOS.app/Rivulet iOS";
-            };
-            name = Debug;
-        };
-		E6010000000000000000000A = {
-            isa = XCBuildConfiguration;
-            buildSettings = {
-                BUNDLE_LOADER = "$(TEST_HOST)";
-                GENERATE_INFOPLIST_FILE = YES;
-                PRODUCT_BUNDLE_IDENTIFIER = com.gstudios.RivuletiOSPlaybackTests;
-                PRODUCT_NAME = "$(TARGET_NAME)";
-                SDKROOT = iphoneos;
-                IPHONEOS_DEPLOYMENT_TARGET = 26.0; TARGETED_DEVICE_FAMILY = "1,2";
-                SWIFT_VERSION = 6.0;
-                SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-                SWIFT_APPROACHABLE_CONCURRENCY = YES;
-                TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rivulet iOS.app/Rivulet iOS";
-            };
-            name = Release;
-        };
-		E60200000000000000000009 = {
-            isa = XCBuildConfiguration;
-            buildSettings = {
-                BUNDLE_LOADER = "$(TEST_HOST)";
-                GENERATE_INFOPLIST_FILE = YES;
-                PRODUCT_BUNDLE_IDENTIFIER = com.gstudios.RivuletMacPlaybackTests;
-                PRODUCT_NAME = "$(TARGET_NAME)";
-                SDKROOT = macosx;
-                MACOSX_DEPLOYMENT_TARGET = 27.0;
-                SWIFT_VERSION = 6.0;
-                SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-                SWIFT_APPROACHABLE_CONCURRENCY = YES;
-                TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rivulet.app/Contents/MacOS/Rivulet";
-            };
-            name = Debug;
-        };
-		E6020000000000000000000A = {
-            isa = XCBuildConfiguration;
-            buildSettings = {
-                BUNDLE_LOADER = "$(TEST_HOST)";
-                GENERATE_INFOPLIST_FILE = YES;
-                PRODUCT_BUNDLE_IDENTIFIER = com.gstudios.RivuletMacPlaybackTests;
-                PRODUCT_NAME = "$(TARGET_NAME)";
-                SDKROOT = macosx;
-                MACOSX_DEPLOYMENT_TARGET = 27.0;
-                SWIFT_VERSION = 6.0;
-                SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-                SWIFT_APPROACHABLE_CONCURRENCY = YES;
-                TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rivulet.app/Contents/MacOS/Rivulet";
-            };
-            name = Release;
-        };
+		E60100000000000000000009 /* Debug configuration for PBXNativeTarget "RivuletiOSPlaybackTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gstudios.RivuletiOSPlaybackTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rivulet iOS.app/Rivulet iOS";
+			};
+			name = Debug;
+		};
+		E6010000000000000000000A /* Release configuration for PBXNativeTarget "RivuletiOSPlaybackTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gstudios.RivuletiOSPlaybackTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rivulet iOS.app/Rivulet iOS";
+			};
+			name = Release;
+		};
+		E60200000000000000000009 /* Debug configuration for PBXNativeTarget "RivuletMacPlaybackTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gstudios.RivuletMacPlaybackTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rivulet.app/Contents/MacOS/Rivulet";
+			};
+			name = Debug;
+		};
+		E6020000000000000000000A /* Release configuration for PBXNativeTarget "RivuletMacPlaybackTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gstudios.RivuletMacPlaybackTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Rivulet.app/Contents/MacOS/Rivulet";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1305,8 +1378,22 @@
 			);
 			defaultConfigurationName = Release;
 		};
-		E60100000000000000000008 = {isa = XCConfigurationList; buildConfigurations = (E60100000000000000000009, E6010000000000000000000A); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-		E60200000000000000000008 = {isa = XCConfigurationList; buildConfigurations = (E60200000000000000000009, E6020000000000000000000A); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		E60100000000000000000008 /* Build configuration list for PBXNativeTarget "RivuletiOSPlaybackTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E60100000000000000000009 /* Debug configuration for PBXNativeTarget "RivuletiOSPlaybackTests" */,
+				E6010000000000000000000A /* Release configuration for PBXNativeTarget "RivuletiOSPlaybackTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		E60200000000000000000008 /* Build configuration list for PBXNativeTarget "RivuletMacPlaybackTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E60200000000000000000009 /* Debug configuration for PBXNativeTarget "RivuletMacPlaybackTests" */,
+				E6020000000000000000000A /* Release configuration for PBXNativeTarget "RivuletMacPlaybackTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */

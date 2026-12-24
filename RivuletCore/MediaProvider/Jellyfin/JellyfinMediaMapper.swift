@@ -13,9 +13,9 @@
 import Foundation
 
 /// What a "homevideos" view holds: photos only (photo browser) or any video (folders).
-enum HomeVideosContent { case photosOnly, videos }
+nonisolated enum HomeVideosContent { case photosOnly, videos }
 
-enum JellyfinMediaMapper {
+nonisolated enum JellyfinMediaMapper {
 
     // MARK: - Library
 

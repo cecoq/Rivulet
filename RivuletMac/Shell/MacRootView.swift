@@ -45,9 +45,9 @@ struct MacRootView: View {
             detailStack
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { MacMusicBarHost() }
-        .environment(\.macOpen) { push($0) }
-        .environment(\.macSelect) { selection = $0 }
-        .environment(\.macOpenAccount) { showingAccount = true }
+        .environment(\.macOpen, MacAction { push($0) })
+        .environment(\.macSelect, MacAction { selection = $0 })
+        .environment(\.macOpenAccount, MacAction { showingAccount = true })
         .focusedSceneValue(\.macSelection, $selection)
         .focusedSceneValue(\.macHistory, history)
         .focusedSceneValue(\.macAccountMenu, MacAccountMenuActions(canSwitchProfile: profiles.hasMultipleProfiles, box: shellBox))

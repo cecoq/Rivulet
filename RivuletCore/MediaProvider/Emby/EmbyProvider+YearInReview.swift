@@ -16,7 +16,7 @@ extension EmbyProvider {
                     URLQueryItem(name: "Ids", value: ids[start..<min(start + Self.idBatch, ids.count)].joined(separator: ",")),
                     Self.listFields
                 ])
-                items += await self.map(result?.items)
+                items += self.map(result?.items)
             }
             return items
         })

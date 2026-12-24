@@ -22,7 +22,7 @@ struct MacHomeView: View {
         Group {
             if browse.hasHomeContent {
                 MacHeroFeed(rows: browse.homeRows, heroItems: hero, banners: browse.failedServers,
-                            onHeroShown: launchHeroReady, heroSettled: heroFetched, showsYearInReview: true)
+                            onHeroShown: { launchHeroReady() }, heroSettled: heroFetched, showsYearInReview: true)
             } else {
                 placeholder
             }

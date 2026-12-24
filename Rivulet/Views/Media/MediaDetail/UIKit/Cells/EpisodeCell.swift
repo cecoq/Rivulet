@@ -133,7 +133,7 @@ final class EpisodeCell: UIView {
     /// The text under a stacked card: four summary lines end about 232 below the artwork, plus Apple's 30 focus drop.
     static let textBlockHeight: CGFloat = 262
     /// Apple's summary line pitch under an episode card.
-    private static let summaryLineHeight: CGFloat = 30
+    nonisolated private static let summaryLineHeight: CGFloat = 30
 
     // MARK: - Subviews
 
@@ -692,7 +692,7 @@ final class EpisodeCell: UIView {
     }
 
     /// The summary on Apple's 30 pt line pitch.
-    private static func summaryText(_ text: String) -> NSAttributedString {
+    nonisolated private static func summaryText(_ text: String) -> NSAttributedString {
         let paragraph = NSMutableParagraphStyle()
         paragraph.minimumLineHeight = summaryLineHeight
         paragraph.maximumLineHeight = summaryLineHeight

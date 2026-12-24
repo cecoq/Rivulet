@@ -755,13 +755,13 @@ extension PlexLiveTVProvider: LiveTVRecordingProvider {
         try await networkManager.deleteSubscription(serverURL: serverURL, authToken: authToken, id: rule.id)
     }
 
-    private static func imageURL(_ path: String, serverURL: String, authToken: String) -> URL? {
+    nonisolated private static func imageURL(_ path: String, serverURL: String, authToken: String) -> URL? {
         if path.hasPrefix("http://") || path.hasPrefix("https://") { return URL(string: path) }
         return URL(string: "\(serverURL)\(path)?X-Plex-Token=\(authToken)")
     }
 }
 
-private extension PlexSubscriptionTemplateOption {
+nonisolated private extension PlexSubscriptionTemplateOption {
     /// This rule with Plex's airings preference set: every airing, or new only.
     func withOnlyNewAirings(_ newOnly: Bool) -> Self {
         Self(title: title, type: type, parameters: parameters,

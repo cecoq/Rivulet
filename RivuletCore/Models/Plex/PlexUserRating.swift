@@ -10,7 +10,7 @@
 
 import Foundation
 
-enum PlexUserRating {
+nonisolated enum PlexUserRating {
     /// Plex stores the user's stars as 0-10, where 10 is five stars.
     static let starScale: Double = 2
 

@@ -16,7 +16,7 @@ extension JellyfinProvider {
                     URLQueryItem(name: "ids", value: ids[start..<min(start + 200, ids.count)].joined(separator: ",")),
                     Self.listFields
                 ])
-                items += await self.map(result?.items)
+                items += self.map(result?.items)
             }
             return items
         })

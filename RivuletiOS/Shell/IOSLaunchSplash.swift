@@ -49,5 +49,5 @@ struct IOSLaunchSplash: UIViewRepresentable {
 extension EnvironmentValues {
     /// Home's hero has its first artwork on screen, or has none to show, so the
     /// launch splash need not wait for it (`LaunchSplashGate.heroIsReady`).
-    @Entry var launchHeroReady: () -> Void = {}
+    @Entry var launchHeroReady: IOSAction = .noop
 }

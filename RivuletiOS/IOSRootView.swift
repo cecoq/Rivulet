@@ -90,7 +90,7 @@ struct IOSRootView: View {
         TabView(selection: tabSelection) {
             Tab("Home", systemImage: "house", value: "home") {
                 tabStack(homeZoom) {
-                    IOSPlexHomeView().environment(\.launchHeroReady) { splashGate.heroIsReady() }
+                    IOSPlexHomeView().environment(\.launchHeroReady, IOSAction { splashGate.heroIsReady() })
                 }
             }
             .customizationID("home")
@@ -151,8 +151,8 @@ struct IOSRootView: View {
                 .navigationTransition(.zoom(sourceID: "nowPlaying", in: musicZoom))
         }
         .musicHost(showingNowPlaying: $showingNowPlaying)
-        .environment(\.openAccount) { showingAccount = true }
-        .environment(\.openDownloads, openDownloads)
+        .environment(\.openAccount, IOSAction { showingAccount = true })
+        .environment(\.openDownloads, IOSAction(openDownloads))
         .sheet(isPresented: $showingAccount) { IOSAccountView().iosSessionObjects(plex) }
         .sheet(isPresented: $showingWhatsNew) { IOSWhatsNewSheet(versions: whatsNewVersions) }
         .sheet(isPresented: $choosingProfile) { IOSProfilePickerSheet() }

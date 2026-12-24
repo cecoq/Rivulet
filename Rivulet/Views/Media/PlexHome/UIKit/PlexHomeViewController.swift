@@ -816,17 +816,21 @@ final class PlexHomeViewController: UIViewController {
         let id = ObjectIdentifier(scroller)
         guard scrollerSettleObservations[id] == nil else { return }
         scrollerSettleObservations[id] = scroller.observe(\.contentOffset, options: [.new]) { [weak self, weak scroller] _, _ in
-            guard let self, let scroller else { return }
-            let workID = ObjectIdentifier(scroller)
-            self.scrollerSettleWork[workID]?.cancel()
-            let work = DispatchWorkItem { [weak scroller] in
-                guard let scroller else { return }
-                let x = scroller.contentOffset.x
-                let inset = scroller.adjustedContentInset
-                NSLog("[ShelfSettle] x=%.1f insetL=%.1f insetR=%.1f y=%.0f", x, inset.left, inset.right, scroller.frame.minY)
+            // KVO blocks aren't statically isolated, but this scroller's KVO
+            // delivery is always on the main thread.
+            MainActor.assumeIsolated {
+                guard let self, let scroller else { return }
+                let workID = ObjectIdentifier(scroller)
+                self.scrollerSettleWork[workID]?.cancel()
+                let work = DispatchWorkItem { [weak scroller] in
+                    guard let scroller else { return }
+                    let x = scroller.contentOffset.x
+                    let inset = scroller.adjustedContentInset
+                    NSLog("[ShelfSettle] x=%.1f insetL=%.1f insetR=%.1f y=%.0f", x, inset.left, inset.right, scroller.frame.minY)
+                }
+                self.scrollerSettleWork[workID] = work
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
             }
-            self.scrollerSettleWork[workID] = work
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
         }
     }
 
@@ -3180,7 +3184,7 @@ final class PlexHomeViewController: UIViewController {
 
     /// The hero section: the screen less 200 pt. The first shelf starts 4 pt inside its bottom edge
     /// (negative gap), which puts the first row title at Apple's y 887.5 on a 1080 pt screen.
-    private static var heroHeight: CGFloat { max(400, UIScreen.main.bounds.height - 200) }
+    private static var heroHeight: CGFloat { max(400, ScreenContext.bounds.height - 200) }
     private static let heroShelfGap: CGFloat = -4
     /// The line the backdrop's bottom catches up with, 80 pt above the first shelf's top.
     private static var heroBackdropFloor: CGFloat { heroHeight + heroShelfGap - 80 }

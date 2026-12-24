@@ -229,7 +229,7 @@ extension MediaItem {
     }
 }
 
-extension Dictionary {
+nonisolated extension Dictionary {
     /// Self, or nil when empty, for the optional list fields of `MediaItem`.
     var nilIfEmpty: Self? { isEmpty ? nil : self }
 }

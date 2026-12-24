@@ -40,13 +40,13 @@ struct VideoTrack: Hashable, Sendable, Identifiable {
 
 extension VideoTrack {
     /// Width over height, scaled by the pixel aspect ("40:33") when the pixels aren't square.
-    static func aspectRatio(width: Int?, height: Int?, pixelAspect: String? = nil) -> Double? {
+    nonisolated static func aspectRatio(width: Int?, height: Int?, pixelAspect: String? = nil) -> Double? {
         guard let width, let height, width > 0, height > 0 else { return nil }
         return Double(width) / Double(height) * (ratio(pixelAspect) ?? 1)
     }
 
     /// "16:9", "2.40:1" or "40:33" as a number.
-    static func ratio(_ text: String?) -> Double? {
+    nonisolated static func ratio(_ text: String?) -> Double? {
         let parts = (text ?? "").split(separator: ":")
         guard parts.count == 2, let a = Double(parts[0]), let b = Double(parts[1]), a > 0, b > 0 else { return nil }
         return a / b

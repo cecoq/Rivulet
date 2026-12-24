@@ -129,9 +129,10 @@ actor ImageCacheManager: NSObject {
         keyCache.countLimit = maxKeyCacheCount
         NotificationCenter.default.addObserver(
             forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main
-        ) { [memoryCache] _ in
-            memoryCache.removeAllObjects()
+        ) { [weak self] _ in
+            guard let self else { return }
             MainActor.assumeIsolated {
+                self.memoryCache.removeAllObjects()
                 ContinueWatchingCell.purgeMemory()
                 LiveCardCell.purgeMemory()
             }

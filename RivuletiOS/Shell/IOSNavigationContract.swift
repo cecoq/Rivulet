@@ -5,9 +5,9 @@ import SwiftUI
 
 extension EnvironmentValues {
     /// Opens the account sheet. The root view sets it; every tab root's avatar calls it.
-    @Entry var openAccount: () -> Void = {}
+    @Entry var openAccount: IOSAction = .noop
     /// Shows the Downloads list. The root view sets it.
-    @Entry var openDownloads: () -> Void = {}
+    @Entry var openDownloads: IOSAction = .noop
     /// Per-tab namespace for the poster-to-detail zoom. The root sets one per NavigationStack.
     @Entry var plexZoomNamespace: Namespace.ID? = nil
     /// Prefix for zoom source ids, so the same item in two rows (or the hero) has distinct sources.
@@ -51,7 +51,7 @@ struct IOSAccountButton: View {
     @ObservedObject private var profiles = PlexUserProfileManager.shared
 
     var body: some View {
-        Button(action: openAccount) {
+        Button(action: openAccount.call) {
             IOSPlexAccountAvatar(url: profiles.selectedUser?.avatarURL ?? plex.profileImageURL, size: 30)
         }
         .accessibilityLabel("Account")

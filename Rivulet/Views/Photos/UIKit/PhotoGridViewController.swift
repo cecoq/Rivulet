@@ -153,7 +153,7 @@ final class PhotoGridViewController: UIViewController, SidebarTabReselecting {
                                                         bottom: memories.isEmpty ? 0 : MediaRowMetrics.tileGap,
                                                         trailing: tile.leading)
         section.contentInsetsReference = .none
-        section.supplementariesFollowContentInsets = false
+        section.supplementaryContentInsetsReference = .none
         // The page title, scrolling away with the content.
         section.boundarySupplementaryItems = [NSCollectionLayoutBoundarySupplementaryItem(
             layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1),

@@ -45,7 +45,7 @@ struct IOSPlexImage: View {
 
 extension EnvironmentValues {
     /// Called when an `IOSPlexImage` below has its artwork on screen (the launch splash waits on the hero's).
-    @Entry var onArtworkShown: (() -> Void)?
+    @Entry var onArtworkShown: IOSAction?
 }
 
 /// An item's artwork, transcoded to the pixel size the tile draws at. Widths
@@ -812,7 +812,7 @@ struct IOSPlexErrorView: View {
             Button("Retry") { Task { await retry() } }
                 .buttonStyle(.bordered)
             if offersDownloads, !downloads.visibleRecords.isEmpty {
-                Button("Go to Downloads", action: openDownloads)
+                Button("Go to Downloads", action: openDownloads.call)
                     .buttonStyle(.borderedProminent)
             }
         }

@@ -12,7 +12,7 @@
 
 import Foundation
 
-extension EmbyMediaMapper {
+nonisolated extension EmbyMediaMapper {
 
     // MARK: - Language
 

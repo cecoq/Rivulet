@@ -126,7 +126,7 @@ extension AudioIntent {
 
 // MARK: - Language Normalization
 
-enum TrackLanguage {
+nonisolated enum TrackLanguage {
     /// Normalize a language code to a canonical comparison key.
     ///
     /// Sources are wildly inconsistent: Plex reports "eng", AetherEngine
@@ -214,7 +214,7 @@ enum TrackLanguage {
 
 // MARK: - Codec Normalization / Ranking
 
-enum TrackCodec {
+nonisolated enum TrackCodec {
     /// Canonical lowercase codec key for *matching* (not display).
     /// Mirrors `MediaTrack.normalizedSubtitleCodec`'s style, extended to audio.
     static func normalize(_ codec: String?) -> String {
@@ -270,7 +270,7 @@ enum TrackCodec {
 
 // MARK: - Commentary / Audio-Description Detection
 
-enum TrackCommentary {
+nonisolated enum TrackCommentary {
     /// Keywords that mark a track as commentary or audio description.
     private static let markers = [
         "commentary",

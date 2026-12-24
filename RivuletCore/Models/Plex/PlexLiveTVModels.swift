@@ -279,7 +279,7 @@ extension PlexDVRDevice: Encodable {}
 
 // MARK: - Converters
 
-extension PlexLiveTVChannel {
+nonisolated extension PlexLiveTVChannel {
     /// Plex HLS transcode URL for Live TV channels with no HDHomeRun stream URL
     /// (DVB tuners). PMS needs the full client profile or playback fails (#64).
     private func buildPlexLiveTVStreamURL(serverURL: String, authToken: String) -> URL? {
@@ -494,7 +494,7 @@ extension PlexLiveTVChannel {
     }
 }
 
-extension PlexLiveTVProgram {
+nonisolated extension PlexLiveTVProgram {
     /// Convert to UnifiedProgram. Plex EPG supplies two images we map to the
     /// guide's artwork slots: `thumb` (2:3 poster) and `art` (16:9 background).
     /// Both are resolved to full URLs (absolute passthrough, or Plex server path

@@ -11,7 +11,7 @@
 import Foundation
 import Security
 
-enum KeychainHelper {
+nonisolated enum KeychainHelper {
 
     nonisolated private static let plexService = "com.rivulet.plex"
 
@@ -129,14 +129,15 @@ enum KeychainHelper {
 
     private static let pinKeyPrefix = "plexPin_"
 
-    /// Store a PIN for a Plex Home user
+    /// Store a PIN for a Plex Home user. MainActor: the scope follows the
+    /// home-user setting, which only the main actor mutates.
     @discardableResult
-    static func setPin(_ pin: String, forUserUUID uuid: String) -> Bool {
+    @MainActor static func setPin(_ pin: String, forUserUUID uuid: String) -> Bool {
         set(pin, forKey: pinKeyPrefix + uuid, scope: HouseholdDefaults.profileKeychainScope)
     }
 
     /// Retrieve a stored PIN for a Plex Home user
-    static func getPin(forUserUUID uuid: String) -> String? {
+    @MainActor static func getPin(forUserUUID uuid: String) -> String? {
         get(pinKeyPrefix + uuid, scope: HouseholdDefaults.profileKeychainScope)
     }
 
@@ -147,7 +148,7 @@ enum KeychainHelper {
     }
 
     /// Check if a PIN is stored for a Plex Home user
-    static func hasSavedPin(forUserUUID uuid: String) -> Bool {
+    @MainActor static func hasSavedPin(forUserUUID uuid: String) -> Bool {
         getPin(forUserUUID: uuid) != nil
     }
 

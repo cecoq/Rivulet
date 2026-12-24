@@ -74,7 +74,8 @@ final class SkipPillButton: UIButton {
         // AVKit's contextual action: bold 30 label, 225 x 64 focused, so 214 x 61
         // at rest under the 1.05 focus scale ("Skip Intro" is already about 214).
         titleLabel?.font = .systemFont(ofSize: 30, weight: .bold)
-        contentEdgeInsets = UIEdgeInsets(top: 12, left: 40, bottom: 12, right: 40)
+        // No contentEdgeInsets (deprecated): the width floor below pins the rest width,
+        // and symmetric insets would not move the centered title.
         NSLayoutConstraint.activate([
             heightAnchor.constraint(equalToConstant: 61),
             widthAnchor.constraint(greaterThanOrEqualToConstant: 214),

@@ -9,10 +9,10 @@ import UIKit
 /// "…-demo" (suffix stripped) and their items; `-screenshotLiveTV <base url>` adds the
 /// demo Live TV source.
 enum TVScreenshotMode {
-    private static let defaults = UserDefaults.standard
-    static let demoSuffix = "-demo"
+    nonisolated(unsafe) private static let defaults = UserDefaults.standard
+    nonisolated static let demoSuffix = "-demo"
 
-    static var isOn: Bool { defaults.string(forKey: "screenshotToken") != nil }
+    nonisolated static var isOn: Bool { defaults.string(forKey: "screenshotToken") != nil }
 
     /// Must run before `PlexAuthManager.shared` first reads the Keychain.
     static func seedSession() {
@@ -72,7 +72,7 @@ enum TVScreenshotMode {
         }
     }
 
-    static func demoHub(_ hub: PlexHub?) -> PlexHub? {
+    nonisolated static func demoHub(_ hub: PlexHub?) -> PlexHub? {
         guard isOn else { return hub }
         guard var copy = hub else { return nil }
         let items = (copy.Metadata ?? []).filter { $0.librarySectionTitle?.hasSuffix(demoSuffix) ?? false }

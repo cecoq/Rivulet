@@ -50,14 +50,13 @@ enum DiagnosticsReport {
     }
 
     private static func device(window: UIWindow?) -> [String: Any] {
-        let screen = window?.screen ?? UIScreen.main
+        let screen = window?.screen ?? ScreenContext.screen
         let audio = AVAudioSession.sharedInstance()
         return DiagnosticsSnapshot.device(os: "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)")
             .merging([
                 "app_available_memory_mb": Int(os_proc_available_memory() / 1_048_576),
-                "screen": "\(Int(screen.nativeBounds.width))x\(Int(screen.nativeBounds.height)) @\(screen.maximumFramesPerSecond)Hz",
+                "screen": screen.map { "\(Int($0.nativeBounds.width))x\(Int($0.nativeBounds.height)) @\($0.maximumFramesPerSecond)Hz" } ?? "unknown",
                 "hdr_eligible": AVPlayer.eligibleForHDRPlayback,
-                "hdr_modes": AVPlayer.availableHDRModes.rawValue,
                 "match_content": window?.avDisplayManager.isDisplayCriteriaMatchingEnabled ?? false,
                 "audio_outputs": AudioRouteCache.current.outputs.map(\.rawValue),
                 "audio_max_channels": audio.maximumOutputNumberOfChannels,

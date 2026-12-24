@@ -10,7 +10,7 @@
 
 import Foundation
 
-struct MediaPerson: Hashable, Identifiable, Sendable {
+nonisolated struct MediaPerson: Hashable, Identifiable, Sendable {
     let id: String
     let name: String
     let role: String?

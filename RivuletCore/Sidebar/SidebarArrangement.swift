@@ -12,7 +12,7 @@
 
 import Foundation
 
-enum SidebarArrangement {
+nonisolated enum SidebarArrangement {
     static let discover = "#discover"
     static let watchlist = "#watchlist"
     /// Favorite movies and shows from every server.

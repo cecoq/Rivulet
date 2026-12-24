@@ -13,7 +13,7 @@ import Foundation
 
 /// Identifies the scope of a stored credential. Keychain key derived
 /// automatically — stable across app launches.
-enum CredentialScope: Hashable, Sendable {
+nonisolated enum CredentialScope: Hashable, Sendable {
     case plexAccount(accountID: String)
     case server(providerID: String)
     case serverUser(providerID: String, userID: String)

@@ -13,7 +13,7 @@ import Combine
 
 // MARK: - Playback State
 
-enum UniversalPlaybackState: Equatable, Sendable {
+nonisolated enum UniversalPlaybackState: Equatable, Sendable {
     case idle
     case loading
     case ready

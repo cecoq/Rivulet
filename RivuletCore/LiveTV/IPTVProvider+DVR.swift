@@ -326,7 +326,7 @@ extension IPTVProvider: LiveTVRecordingProvider {
         return nil
     }
 
-    private static func status(of recording: DispatcharrRecording, now: Date) -> LiveTVScheduledRecording.Status {
+    nonisolated private static func status(of recording: DispatcharrRecording, now: Date) -> LiveTVScheduledRecording.Status {
         switch recording.properties.status {
         case "recording": return .recording
         case "completed", "stopped": return .completed
@@ -340,7 +340,7 @@ extension IPTVProvider: LiveTVRecordingProvider {
     }
 
     /// Dispatcharr numbers days from Monday (0) to Sunday (6).
-    private static func dayNames(_ days: [Int]) -> String? {
+    nonisolated private static func dayNames(_ days: [Int]) -> String? {
         let symbols = Calendar.current.shortWeekdaySymbols  // Sunday first
         let names = (1...7).map { symbols[$0 % 7] }
         let valid = days.filter { (0...6).contains($0) }.sorted()

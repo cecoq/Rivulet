@@ -11,7 +11,7 @@
 
 import Foundation
 
-enum PlexMediaMapper {
+nonisolated enum PlexMediaMapper {
 
     // MARK: - Library
 

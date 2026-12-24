@@ -26,7 +26,7 @@ extension OtherServerKind {
         secondary: [any MediaProvider]? = nil,
         accounts: [MediaProviderKind: String]? = nil,
         restricted: Bool,
-        sync: (OtherServerKind, (any MediaProvider)?) -> Void = { $0.syncLiveTV($1) }
+        sync: @MainActor (OtherServerKind, (any MediaProvider)?) -> Void = { $0.syncLiveTV($1) }
     ) {
         installLiveSessionClosers()
         let accountIDs: [MediaProviderKind: String] = restricted ? [:] : accounts ?? Dictionary(

@@ -18,11 +18,11 @@ struct OtherServerKind {
     let account: () -> (providerID: String, name: String)?
     /// The video provider rebuilt from the stored account; nil when signed out.
     let storedProvider: () -> (any MediaProvider)?
-    let storedMusicProvider: () -> (any MusicProvider)?
+    let storedMusicProvider: @MainActor () -> (any MusicProvider)?
     /// Whether two music providers are one account, so its caches stay.
     let isSameMusicAccount: (any MusicProvider, any MusicProvider) -> Bool
     /// Puts the server's Live TV in or out of Live TV, given the signed-in provider or nil.
-    let syncLiveTV: ((any MediaProvider)?) -> Void
+    let syncLiveTV: @MainActor ((any MediaProvider)?) -> Void
     /// The signed-in user's name, for an account page.
     let userName: () -> String?
     /// Address, username, password. Registers the provider on success.

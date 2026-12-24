@@ -4,7 +4,7 @@
 import XCTest
 @testable import Rivulet
 
-final class FakeKeyValueStore: KeyValueStore {
+nonisolated final class FakeKeyValueStore: KeyValueStore {
     var values: [String: Any] = [:]
     private(set) var writes = 0
 

@@ -12,7 +12,7 @@
 
 import Foundation
 
-enum EmbyMediaMapper {
+nonisolated enum EmbyMediaMapper {
 
     // MARK: - Library
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "2650"
+   LastUpgradeVersion = "2730"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -30,10 +30,15 @@
       shouldUseLaunchSchemeArgsEnv = "YES"
       shouldAutocreateTestPlan = "YES">
       <Testables>
-         <TestableReference skipped = "NO">
-            <BuildableReference BuildableIdentifier = "primary" BlueprintIdentifier = "E60100000000000000000001"
-               BuildableName = "RivuletiOSPlaybackTests.xctest" BlueprintName = "RivuletiOSPlaybackTests"
-               ReferencedContainer = "container:Rivulet.xcodeproj"/>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "E60100000000000000000001"
+               BuildableName = "RivuletiOSPlaybackTests.xctest"
+               BlueprintName = "RivuletiOSPlaybackTests"
+               ReferencedContainer = "container:Rivulet.xcodeproj">
+            </BuildableReference>
          </TestableReference>
       </Testables>
    </TestAction>

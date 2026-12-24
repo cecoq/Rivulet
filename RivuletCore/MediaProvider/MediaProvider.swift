@@ -22,10 +22,10 @@ protocol ProgressReporter: Sendable {
 }
 
 protocol MediaProvider: Sendable, Identifiable {
-    var id: String { get }                       // "plex:<machineId>"
-    var kind: MediaProviderKind { get }
-    var displayName: String { get }
-    var connectionState: ConnectionState { get }
+    nonisolated var id: String { get }                       // "plex:<machineId>"
+    nonisolated var kind: MediaProviderKind { get }
+    nonisolated var displayName: String { get }
+    nonisolated var connectionState: ConnectionState { get }
 
     // MARK: - Browse
     func libraries() async throws -> [MediaLibrary]
@@ -92,14 +92,14 @@ protocol MediaProvider: Sendable, Identifiable {
     func promotedHubs(in libraries: [MediaLibrary]) async throws -> [String: [MediaHub]]
     /// The signed-in user on this server, when the server has its own users
     /// (Jellyfin). Per-user settings such as hidden libraries key on it.
-    var accountID: String? { get }
+    nonisolated var accountID: String? { get }
     /// Just the library's Recently Added row (`<library id>.recentlyAdded`),
     /// nil when it has none. Home asks for this per library on every reload,
     /// so a provider whose `hubs(in:)` costs more than one request overrides it.
     func recentlyAddedHub(in library: MediaLibrary) async throws -> MediaHub?
     /// Whether the server has favorites (Jellyfin's flag; Plex: rated above
     /// three stars). Settings offers the favorites rows only then.
-    var supportsFavorites: Bool { get }
+    nonisolated var supportsFavorites: Bool { get }
     /// The library's favorites, by name, at most `limit`. A music library's are its albums.
     /// Home asks for them per movie or TV library while that kind's favorites
     /// row is on in Settings > Home > Rows. Default: none.

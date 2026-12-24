@@ -375,7 +375,7 @@ struct LiveTVSourceConnector {
 
 /// Fixes the URL typos a TV keyboard invites (doubled schemes, `htpp://`),
 /// forces a scheme, and drops a trailing slash.
-func sanitizeURL(_ input: String) -> String {
+nonisolated func sanitizeURL(_ input: String) -> String {
     var url = input.trimmingCharacters(in: .whitespacesAndNewlines)
 
     // Empty in, empty out: otherwise "" becomes "http:/", which reads as a

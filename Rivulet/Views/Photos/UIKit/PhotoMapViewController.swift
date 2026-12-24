@@ -380,7 +380,7 @@ private final class PhotoPlaceCell: UICollectionViewCell {
     }
 }
 
-private final class PhotoMapAnnotation: NSObject, MKAnnotation {
+nonisolated private final class PhotoMapAnnotation: NSObject, MKAnnotation {
     let photo: PhotoItem
     let coordinate: CLLocationCoordinate2D
 

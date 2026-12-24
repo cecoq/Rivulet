@@ -22,7 +22,7 @@ struct MacHomeHero: View {
     @State private var menuOpen = false
 
     /// Share of the page travel the artwork lags behind, as on iOS and tvOS.
-    private static let parallax: CGFloat = 0.3
+    nonisolated private static let parallax: CGFloat = 0.3
     @EnvironmentObject private var playback: MacPlaybackController
     @Environment(\.macOpen) private var open
     @Environment(\.heroCopies) private var copies
@@ -101,7 +101,7 @@ struct MacHomeHero: View {
                     ForEach(items) { item in
                         // Pages take the pager's own width, so they always match its paging step.
                         MacItemArtwork(item: item, kind: .backdrop, width: pageWidth, aspectRatio: 16 / 9, swapsTitledBackdrop: true)
-                            .environment(\.onArtworkShown, onPageShown.map { report in { report(item.id) } })
+                            .environment(\.onArtworkShown, onPageShown.map { report in MacAction<Void> { report(item.id) } })
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .clipped()
                             .visualEffect { content, proxy in

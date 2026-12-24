@@ -7,7 +7,7 @@
 // Do not read `engine.diagnostics.liveTelemetry` here: it does sync XPC on main (AetherEngine#134).
 
 import Foundation
-import Sentry
+@preconcurrency import Sentry
 
 /// One live-join measurement. Created per load attempt and owned by the
 /// presenting view controller; a fallback that retries a different URL starts a
@@ -35,7 +35,8 @@ final class LiveJoinTelemetry {
         guard let parent = resolveSpan else { return nil }
         return { [weak self] name in
             let span = parent.startChild(operation: name)
-            self?.track(span)
+            // The hook runs synchronously on the main thread around resolve.
+            MainActor.assumeIsolated { self?.track(span) }
             return { if !span.isFinished { span.finish() } }   // ended early and again in defer
         }
     }

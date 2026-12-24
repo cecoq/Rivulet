@@ -10,7 +10,7 @@
 
 import Foundation
 
-enum MediaProviderKind: String, Sendable, Hashable, Codable, CaseIterable {
+nonisolated enum MediaProviderKind: String, Sendable, Hashable, Codable, CaseIterable {
     case plex
     case jellyfin
     case emby
@@ -42,7 +42,7 @@ extension MediaProviderError: LocalizedError {
     }
 }
 
-extension MediaProviderKind {
+nonisolated extension MediaProviderKind {
     /// The kind a provider id names ("jellyfin:<serverID>"), nil for any other id.
     init?(providerID: String) {
         guard let colon = providerID.firstIndex(of: ":"),

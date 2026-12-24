@@ -32,7 +32,7 @@ struct ContentAdvisory: Sendable, Hashable {
         let isPositive: Bool    // CSM positive category (messages/role models) vs a concern
         let systemImage: String // SF Symbol for the category
 
-        init(label: String, rating: Int?, isPositive: Bool) {
+        nonisolated init(label: String, rating: Int?, isPositive: Bool) {
             self.id = label
             self.label = label
             self.rating = rating
@@ -54,7 +54,7 @@ struct ContentAdvisory: Sendable, Hashable {
 
     /// Map a Common Sense category label to an SF Symbol (substring match — the
     /// labels vary slightly across titles/versions).
-    static func symbol(for label: String) -> String {
+    nonisolated static func symbol(for label: String) -> String {
         let l = label.lowercased()
         switch true {
         case l.contains("violen"), l.contains("scary"), l.contains("scarines"), l.contains("fright"):

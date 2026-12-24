@@ -9,7 +9,7 @@ enum PlexPartKey {
     /// Handles the key arriving either raw (`...mp4?fmt=4`) or already
     /// percent-encoded (`...mp4%3Ffmt=4`) — assigning the latter to
     /// `URLComponents.path` would double-encode it to `%253F`.
-    static func split(_ key: String) -> (path: String, queryItems: [URLQueryItem]) {
+    nonisolated static func split(_ key: String) -> (path: String, queryItems: [URLQueryItem]) {
         // Normalize an encoded delimiter so both spellings take the same path.
         // Only the FIRST %3F is the delimiter; anything after it belongs to the
         // query string and is left alone.

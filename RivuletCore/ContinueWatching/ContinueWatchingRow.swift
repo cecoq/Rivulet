@@ -17,7 +17,7 @@ import Foundation
 
 @MainActor
 final class ContinueWatchingRow: ObservableObject {
-    static let shared = ContinueWatchingRow()
+    nonisolated static let shared = ContinueWatchingRow()
 
     /// Bumped when show identities arrive, so the row re-merges.
     @Published private(set) var version = 0
@@ -37,7 +37,7 @@ final class ContinueWatchingRow: ObservableObject {
     /// Shows whose lookup failed this session: shown unmerged, asked again next launch.
     private var failed: Set<String> = []
 
-    private init() {
+    nonisolated private init() {
         showKeys = UserDefaults.standard.dictionary(forKey: defaultsKey) as? [String: [String]] ?? [:]
     }
 

@@ -10,7 +10,7 @@
 
 import Foundation
 
-extension VersionRanking {
+nonisolated extension VersionRanking {
     static func rangeRank(_ range: VideoTrack.VideoRange) -> Int {
         switch range {
         case .dolbyVision: 4
@@ -36,7 +36,7 @@ extension VersionRanking {
         return rankedIndices(unique.map(key)).map { unique[$0] }
     }
 
-    static func choose(_ choice: VersionChoice, from sources: [MediaSource], capKbps: Int? = nil) -> MediaSource? {
+    nonisolated static func choose(_ choice: VersionChoice, from sources: [MediaSource], capKbps: Int? = nil) -> MediaSource? {
         let unique = distinct(sources)
         return pick(choice, ids: unique.map(\.id), keys: unique.map(key), capKbps: capKbps).map { unique[$0] }
     }

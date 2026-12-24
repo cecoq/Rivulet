@@ -31,7 +31,7 @@ struct AudioTrack: Hashable, Sendable, Identifiable {
     var isSelected: Bool
 }
 
-extension AudioTrack {
+nonisolated extension AudioTrack {
     /// Variant-accurate codec + channel layout badge, e.g.
     /// "E-AC3 5.1", "DTS-HD MA 7.1", "TrueHD 7.1 Atmos", "AAC 2.0", "FLAC 1.0".
     var qualityLabel: String {

@@ -21,7 +21,7 @@ import Foundation
 
 // MARK: - Parser Protocol
 
-protocol SubtitleParser {
+nonisolated protocol SubtitleParser {
     func parse(_ content: String) throws -> ParsedSubtitleTrack
 }
 

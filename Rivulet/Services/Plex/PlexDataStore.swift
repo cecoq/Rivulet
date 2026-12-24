@@ -361,7 +361,7 @@ class PlexDataStore: ObservableObject {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
                 self?.isInForeground = false
                 self?.stopPolling()
             }
@@ -382,7 +382,7 @@ class PlexDataStore: ObservableObject {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
                 self?.isPlaybackActive = true
                 self?.stopPolling()
                 self?.postPlaybackRefreshTask?.cancel()
@@ -395,7 +395,7 @@ class PlexDataStore: ObservableObject {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            Task { @MainActor in
+            Task { @MainActor [weak self] in
                 self?.isPlaybackActive = false
                 self?.startPollingIfNeeded()
                 self?.schedulePostPlaybackRefreshBurst()

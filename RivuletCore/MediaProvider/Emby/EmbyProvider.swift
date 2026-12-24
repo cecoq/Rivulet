@@ -41,9 +41,9 @@ final class EmbyProvider: MediaProvider, @unchecked Sendable {
 
     var accountID: String? { userID }
 
-    var baseURL: URL { client.baseURL }
+    nonisolated var baseURL: URL { client.baseURL }
 
-    func map(_ dtos: [EmbyItem]?) -> [MediaItem] {
+    nonisolated func map(_ dtos: [EmbyItem]?) -> [MediaItem] {
         (dtos ?? []).map { EmbyMediaMapper.item($0, providerID: id, baseURL: baseURL) }
     }
 

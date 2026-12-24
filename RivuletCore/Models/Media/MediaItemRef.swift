@@ -30,9 +30,9 @@ extension MediaItemRef {
 
     /// Provider ids of the Plex servers other than the selected one. Set by
     /// `MediaProviderRegistry`; a lock because refs are read off the main actor.
-    static let extraPlexIDs = Mutex<Set<String>>([])
+    nonisolated static let extraPlexIDs = Mutex<Set<String>>([])
 
     /// Provider ids the selected Plex server has had this sign-in: an id minted by a URL change
     /// stays valid for tiles already on screen. Set by `MediaProviderRegistry`.
-    static let selectedPlexIDs = Mutex<Set<String>>([])
+    nonisolated static let selectedPlexIDs = Mutex<Set<String>>([])
 }

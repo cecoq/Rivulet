@@ -214,8 +214,9 @@ enum TitleCopies {
                 guard show != nil else { return Result(complete: false) }
             }
             guard let query = TitleQuery(subject, show: show) else { return Result() }
+            let excludedSnapshot = excluding
             let answers = await inParallel(servers) { server in
-                (server.displayName, await copies(of: query, on: server, excluding: excluding, guidLookup: guidLookup))
+                (server.displayName, await copies(of: query, on: server, excluding: excludedSnapshot, guidLookup: guidLookup))
             }
             var result = Result(complete: answers.allSatisfy { $0.1.complete })
             for (server, found) in answers {

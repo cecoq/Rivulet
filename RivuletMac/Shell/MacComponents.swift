@@ -48,7 +48,7 @@ struct MacImage: View {
 
 extension EnvironmentValues {
     /// Called when a `MacImage` below has its artwork on screen (the launch splash waits on the hero's).
-    @Entry var onArtworkShown: (() -> Void)?
+    @Entry var onArtworkShown: MacAction<Void>?
 }
 
 /// A MediaItem's artwork, resized by its server to the pixel size the tile draws at.
@@ -697,7 +697,7 @@ struct MacAccountButton: View {
     @ObservedObject private var profiles = PlexUserProfileManager.shared
 
     var body: some View {
-        Button(action: openAccount) {
+        Button(action: { openAccount() }) {
             MacAccountAvatar(url: profiles.selectedUser?.avatarURL ?? plex.profileImageURL)
         }
         .buttonStyle(.plain)

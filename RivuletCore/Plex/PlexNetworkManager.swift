@@ -22,7 +22,7 @@ enum NetworkPriority {
 // MARK: - Plex Network Manager
 
 class PlexNetworkManager: NSObject, @unchecked Sendable {
-    static let shared = PlexNetworkManager()
+    nonisolated static let shared = PlexNetworkManager()
 
     // Default timeout for requests
     private let defaultTimeout: TimeInterval = 30.0
@@ -69,7 +69,7 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
 
     // Not private: callers inject a manager (see PlexProvider.init), so tests
     // subclass this to stub responses. App code still uses `.shared`.
-    override init() {
+    nonisolated override init() {
         super.init()
     }
 
@@ -598,7 +598,7 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
 
     /// The genres and decades a section's `/all` can be filtered by (`genre=`, `decade=`).
     func getLibraryFilterOptions(serverURL: String, authToken: String, sectionId: String) async throws -> LibraryFilterOptions {
-        func values(_ field: String) async throws -> [PlexFilterValue] {
+        @Sendable func values(_ field: String) async throws -> [PlexFilterValue] {
             guard let url = URL(string: "\(serverURL)/library/sections/\(sectionId)/\(field)") else {
                 throw PlexAPIError.invalidURL
             }
@@ -3326,7 +3326,7 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
     /// - Parameters:
     ///   - authToken: The authentication token
     ///   - userId: Optional user ID for Plex Home profile switching (X-Plex-User-Id header)
-    func plexHeaders(authToken: String, userId: Int? = nil) -> [String: String] {
+    nonisolated func plexHeaders(authToken: String, userId: Int? = nil) -> [String: String] {
         var headers = [
             "X-Plex-Token": authToken,
             "X-Plex-Client-Identifier": PlexAPI.clientIdentifier,

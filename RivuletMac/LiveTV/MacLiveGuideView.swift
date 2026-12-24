@@ -28,7 +28,7 @@ struct MacLiveGuideView: View {
     }
 
     /// The pinned overlays sit inside the safe area, so the offset adds the scroll insets (the container size already excludes them).
-    private static func viewport(of geometry: ScrollGeometry) -> Viewport {
+    nonisolated private static func viewport(of geometry: ScrollGeometry) -> Viewport {
         let inset = geometry.contentInsets
         return Viewport(
             offset: CGPoint(x: geometry.contentOffset.x + inset.leading, y: geometry.contentOffset.y + inset.top),

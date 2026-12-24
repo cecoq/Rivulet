@@ -277,7 +277,10 @@ final class TileMenuPopupViewController: UIViewController {
 
     /// Title, a detail line, and up to four lines of summary, inset to line up
     /// with the row titles below.
-    private static func makeHeaderView(_ header: TileMenuHeader) -> UIView {
+    nonisolated private static func makeHeaderView(_ header: TileMenuHeader) -> UIView {
+        // Called only from MainActor-isolated code; the view build below is
+        // main-thread UIKit work, but a nonisolated func body has no static isolation.
+        return MainActor.assumeIsolated {
         let title = UILabel()
         title.text = header.title
         title.font = .systemFont(ofSize: 32, weight: .bold)
@@ -317,6 +320,7 @@ final class TileMenuPopupViewController: UIViewController {
             stack.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -8),
         ])
         return container
+        }
     }
 
     private static func widestRowWidth(for actions: [TileMenuAction]) -> CGFloat {

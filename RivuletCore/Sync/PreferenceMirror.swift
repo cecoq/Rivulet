@@ -5,7 +5,7 @@ import CryptoKit
 import Foundation
 
 /// The slice of `NSUbiquitousKeyValueStore` the mirror uses, so tests can use a dictionary.
-protocol KeyValueStore: AnyObject, Sendable {
+nonisolated protocol KeyValueStore: AnyObject, Sendable {
     func object(forKey key: String) -> Any?
     /// nil removes the key.
     func set(_ value: Any?, forKey key: String)
@@ -13,8 +13,9 @@ protocol KeyValueStore: AnyObject, Sendable {
     func synchronize()
 }
 
-/// The real store.
-final class UbiquitousKeyValueStore: KeyValueStore {
+/// The real store. NSUbiquitousKeyValueStore is thread-safe; @unchecked covers
+/// its non-Sendable type now that the mirror runs off the main actor.
+nonisolated final class UbiquitousKeyValueStore: KeyValueStore, @unchecked Sendable {
     private let store = NSUbiquitousKeyValueStore.default
 
     func object(forKey key: String) -> Any? { store.object(forKey: key) }
@@ -29,8 +30,10 @@ final class UbiquitousKeyValueStore: KeyValueStore {
 /// source of truth for every reader. Per key it remembers the value both sides last agreed on,
 /// which says who changed since: one side wins alone, both changed means the cloud wins.
 /// A key nobody has agreed on yet (the first pass on a device) never lets an empty value beat a filled one.
-@MainActor
-final class PreferenceMirror {
+///
+/// Nonisolated: every stored property is an immutable `let`, and the store reads
+/// are synchronous XPC that must not run on the main actor.
+nonisolated final class PreferenceMirror {
     private let defaults: UserDefaults
     /// Explicit values only: `register(defaults:)` values are not a choice anyone made, so they never sync.
     private let domain: String

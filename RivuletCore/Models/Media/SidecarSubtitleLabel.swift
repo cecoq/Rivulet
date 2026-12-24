@@ -5,7 +5,7 @@ import Foundation
 
 /// Menu label for an external subtitle file. Jellyfin and Emby name unlabeled sidecars
 /// "(SRT)", so 21 files read as one entry; this tells them apart.
-enum SidecarSubtitleLabel {
+nonisolated enum SidecarSubtitleLabel {
     /// Language name, else the filename's language tag (`movie.fr.srt`), else the title,
     /// else a numbered label. `fallbackNumber` is used when the title is not a number.
     static func make(language: String?, title: String?, path: String?, fallbackNumber: Int) -> String {
@@ -36,6 +36,6 @@ enum SidecarSubtitleLabel {
     }
 }
 
-private extension String {
+nonisolated private extension String {
     var nilIfEmpty: String? { isEmpty ? nil : self }
 }

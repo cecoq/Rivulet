@@ -127,11 +127,11 @@ extension MusicLibraryDestination {
 
 extension EnvironmentValues {
     /// Pushes a page on the current detail stack.
-    @Entry var macOpen: (MacRoute) -> Void = { _ in }
+    @Entry var macOpen: MacAction<MacRoute> = MacAction { _ in }
     /// Selects a sidebar row, e.g. Search from a menu command.
-    @Entry var macSelect: (MacSidebarItem) -> Void = { _ in }
+    @Entry var macSelect: MacAction<MacSidebarItem> = MacAction { _ in }
     /// Presents the account sheet.
-    @Entry var macOpenAccount: () -> Void = {}
+    @Entry var macOpenAccount: MacAction<Void> = MacAction { _ in }
 }
 
 /// The selection the Go menu commands drive, published by the window.

@@ -19,7 +19,7 @@ func personServer(for person: MediaPerson) -> (any MediaProvider)? {
 }
 
 /// The person's titles on their server. Returns [] on any failure.
-private let _defaultServerFilmography: @Sendable (_ person: MediaPerson) async -> [FilmographyEntry] = { person in
+nonisolated private let _defaultServerFilmography: @Sendable (_ person: MediaPerson) async -> [FilmographyEntry] = { person in
     guard let provider = await personServer(for: person) else { return [] }
     return (try? await provider.filmography(of: person)) ?? []
 }
@@ -56,7 +56,7 @@ private func discoverItems(_ path: String) async -> [DiscoverContainer.Item] {
 /// The person's Known For titles as metadata-only items keyed by TMDB id.
 /// The hub carries no TMDB ids, so they come from a batch metadata fetch
 /// (Discover caps a batch at 20 keys).
-private let _defaultKnownFor: @Sendable (MediaPerson) async -> [FilmographyEntry] = { person in
+nonisolated private let _defaultKnownFor: @Sendable (MediaPerson) async -> [FilmographyEntry] = { person in
     guard let tagKey = person.tagKey else { return [] }
     let titles = await discoverItems("/library/people/\(tagKey)/person_known_for")
         .filter { $0.type == "movie" || $0.type == "show" }
@@ -89,7 +89,7 @@ private let _defaultKnownFor: @Sendable (MediaPerson) async -> [FilmographyEntry
 
 /// Discover person summary, else the server's, else TMDB. The portrait stays the server's
 /// (see TMDBClient.actorBiography). Returns nil if the person can't be resolved.
-private let _defaultBiography: @Sendable (MediaPerson) async -> String? = { person in
+nonisolated private let _defaultBiography: @Sendable (MediaPerson) async -> String? = { person in
     if let tagKey = person.tagKey,
        let summary = await discoverItems("/library/people/\(tagKey)").first?.summary,
        !summary.isEmpty {

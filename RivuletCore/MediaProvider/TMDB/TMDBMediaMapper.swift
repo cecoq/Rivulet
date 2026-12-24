@@ -11,7 +11,7 @@
 
 import Foundation
 
-enum TMDBMediaMapper {
+nonisolated enum TMDBMediaMapper {
     static let providerID = "tmdb"
 
     private static let backdropBase = "https://image.tmdb.org/t/p/original"
@@ -143,7 +143,7 @@ enum TMDBMediaMapper {
     }
 }
 
-extension MediaItem {
+nonisolated extension MediaItem {
     /// True when the item exists only as external metadata (TMDB-mapped, no
     /// playback-capable MediaProvider registered for its ref). Surfaces
     /// should offer Watchlist as the primary action instead of Play, and

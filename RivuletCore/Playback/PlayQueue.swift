@@ -9,7 +9,7 @@
 
 import Foundation
 
-struct PlayQueue<Entry: Sendable & Equatable>: Sendable, Equatable {
+nonisolated struct PlayQueue<Entry: Sendable & Equatable>: Sendable, Equatable {
     let entries: [Entry]
     private(set) var index: Int
 

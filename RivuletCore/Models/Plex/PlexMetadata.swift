@@ -104,7 +104,7 @@ nonisolated struct ShowExternalIDs: Sendable, Equatable {
 }
 
 /// Canonical categories for Plex extras. Declaration order is render order.
-enum ExtraSubtype: Int, CaseIterable, Sendable, Comparable {
+nonisolated enum ExtraSubtype: Int, CaseIterable, Sendable, Comparable {
     case trailer
     case featurette
     case behindTheScenes
@@ -562,7 +562,7 @@ nonisolated struct PlexMetadata: Codable, Identifiable, Hashable, Sendable {
 
 // MARK: - Computed Properties
 
-extension PlexMetadata {
+nonisolated extension PlexMetadata {
     /// PMS tags cinema trailers in a play queue. Server pre-rolls are untagged clips.
     var isCinemaTrailer: Bool { type == "trailer" || subtype == "trailer" || extraType == 1 }
 
@@ -1010,7 +1010,7 @@ extension PlexMetadata {
 }
 
 
-extension PlexMetadata {
+nonisolated extension PlexMetadata {
     /// `contentRating` for display: Plex stores non-US ratings with an ISO
     /// country prefix ("uk/12A") and its own clients show what follows the
     /// first slash. Germany's read as the Apple TV app shows them, in German

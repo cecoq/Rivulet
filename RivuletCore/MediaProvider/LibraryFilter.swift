@@ -12,13 +12,13 @@
 
 import Foundation
 
-struct LibraryGenre: Hashable, Sendable {
+nonisolated struct LibraryGenre: Hashable, Sendable {
     /// The provider's own genre id (Plex tag id, Jellyfin and Emby item id).
     let id: String
     let name: String
 }
 
-struct LibraryFilter: Equatable, Sendable {
+nonisolated struct LibraryFilter: Equatable, Sendable {
     var genre: LibraryGenre?
     /// First year of the decade, e.g. 1990.
     var decade: Int?
@@ -53,7 +53,7 @@ struct LibraryFilter: Equatable, Sendable {
     static func decadeTitle(_ decade: Int) -> String { String(localized: "library.decade", defaultValue: "\(String(decade))s") }
 }
 
-struct LibraryFilterOptions: Equatable, Sendable {
+nonisolated struct LibraryFilterOptions: Equatable, Sendable {
     var genres: [LibraryGenre] = []
     /// Decades present, newest first.
     var decades: [Int] = []

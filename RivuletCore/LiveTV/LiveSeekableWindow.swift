@@ -12,7 +12,7 @@
 
 import Foundation
 
-struct LiveSeekableWindow: Equatable {
+nonisolated struct LiveSeekableWindow: Equatable {
     let lowerBound: TimeInterval
     let upperBound: TimeInterval
 

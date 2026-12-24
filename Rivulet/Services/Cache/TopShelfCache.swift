@@ -13,7 +13,7 @@ import TVServices
 
 /// Manages read/write access to Top Shelf data in the shared App Group container
 /// Used by both the main app (write) and TV Services Extension (read)
-final class TopShelfCache: Sendable {
+nonisolated final class TopShelfCache: Sendable {
     static let shared = TopShelfCache()
 
     private let appGroupIdentifier = "group.com.bain.Rivulet"

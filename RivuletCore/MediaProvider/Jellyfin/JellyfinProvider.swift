@@ -40,17 +40,17 @@ final class JellyfinProvider: MediaProvider, @unchecked Sendable {
     /// and stop the encoding.
     private let transcodeSessions = OSAllocatedUnfairLock(initialState: Set<String>())
 
-    var baseURL: URL { client.baseURL }
+    nonisolated var baseURL: URL { client.baseURL }
     private var token: String { client.token ?? "" }
 
     /// What every list call asks for beyond the defaults: the counts behind
     /// "12/24 watched", and the parent image ids that list responses omit
     /// otherwise. Detail calls (GET /Items/{id}) return every field.
-    static let listFields = URLQueryItem(
+    nonisolated static let listFields = URLQueryItem(
         name: "fields", value: "Overview,RecursiveItemCount,SortName,ParentId,MediaSourceCount,Genres,ProviderIds"
     )
 
-    func map(_ dtos: [JFItem]?) -> [MediaItem] {
+    nonisolated func map(_ dtos: [JFItem]?) -> [MediaItem] {
         (dtos ?? []).map { JellyfinMediaMapper.item($0, providerID: id, baseURL: baseURL) }
     }
 
@@ -508,7 +508,7 @@ final class JellyfinProvider: MediaProvider, @unchecked Sendable {
         var running: Task<[OwnedEntry], Error>?
     }
 
-    private static let ownedIndexLifetime: TimeInterval = 600
+    nonisolated private static let ownedIndexLifetime: TimeInterval = 600
     private let ownedIndexState = OSAllocatedUnfairLock(initialState: OwnedIndex())
 
     // ponytail: the whole catalog's ids in memory; page the listing if a server's catalog makes this heavy.

@@ -67,7 +67,7 @@ struct RivuletMacApp: App {
                 .environmentObject(plex)
                 .environmentObject(plex.browse)
                 .environmentObject(playback)
-                .environment(\.macLaunchHeroReady) { [splashGate] in splashGate.heroIsReady() }
+                .environment(\.macLaunchHeroReady, MacAction { [splashGate] in splashGate.heroIsReady() })
                 .overlay {
                     if !splashGone {
                         MacLaunchSplash(finished: splashGate.isFinished) { splashGone = true }

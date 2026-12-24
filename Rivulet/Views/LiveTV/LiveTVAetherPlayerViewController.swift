@@ -1685,7 +1685,7 @@ final class LiveTVAetherPlayerViewController: UIViewController {
     /// Converts a legible-output attributed string into styled runs, the only
     /// source of styling on the remote-HLS path since the engine never sees the
     /// rendition. Whitespace-only strings return nil; edges are trimmed.
-    static func styledLine(from attr: NSAttributedString) -> StyledLine? {
+    nonisolated static func styledLine(from attr: NSAttributedString) -> StyledLine? {
         guard !attr.string.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
 
         let colorKey = NSAttributedString.Key(kCMTextMarkupAttribute_ForegroundColorARGB as String)
@@ -1752,7 +1752,7 @@ final class LiveTVAetherPlayerViewController: UIViewController {
     /// ASS numpad model, anchored to the nearer frame edge as the engine does.
     /// The spec's top anchor would hang a two-line cue off the bottom at 90%.
     /// nil when the cue asked for nothing.
-    private static func cuePlacement(from attr: NSAttributedString) -> AetherSubtitleCue.TextPlacement? {
+    nonisolated private static func cuePlacement(from attr: NSAttributedString) -> AetherSubtitleCue.TextPlacement? {
         guard attr.length > 0 else { return nil }
         let attrs = attr.attributes(at: 0, effectiveRange: nil)
         let lineKey = NSAttributedString.Key(

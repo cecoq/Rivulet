@@ -34,7 +34,7 @@ enum PlexPlaybackMarkers {
     }
 
     /// The agnostic markers: known kinds with both ends.
-    static func playbackMarkers(_ markers: [PlexMarker]) -> [PlaybackMarker] {
+    nonisolated static func playbackMarkers(_ markers: [PlexMarker]) -> [PlaybackMarker] {
         markers.compactMap { marker in
             guard let kind = marker.type.flatMap(PlaybackMarker.Kind.init(rawValue:)),
                   let start = marker.startTimeOffset, let end = marker.endTimeOffset else { return nil }

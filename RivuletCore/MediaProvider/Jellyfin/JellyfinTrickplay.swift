@@ -61,7 +61,7 @@ actor JellyfinTrickplayPreviews: ScrubPreviewSource {
     private let info: JFTrickplayInfo
     private let fetchSheet: @Sendable (Int) async -> Data?
     private var sheets: [(index: Int, image: CGImage)] = []
-    private static let maxSheets = 3
+    nonisolated private static let maxSheets = 3
 
     init(info: JFTrickplayInfo, fetchSheet: @escaping @Sendable (Int) async -> Data?) {
         self.info = info

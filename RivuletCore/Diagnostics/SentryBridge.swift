@@ -116,6 +116,6 @@ nonisolated enum SentryBridge {
 
 /// Lets the host time phases inside a Live TV resolve without core importing
 /// its telemetry. `begin(name)` returns the closure that ends the phase.
-enum LiveResolveTiming {
+nonisolated enum LiveResolveTiming {
     @TaskLocal static var begin: (@Sendable (String) -> (@Sendable () -> Void))?
 }

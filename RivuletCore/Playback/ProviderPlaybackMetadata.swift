@@ -20,7 +20,7 @@ enum ProviderPlaybackMetadata {
 
     /// `sidecarSlots` names each external subtitle "sidecar:<n>" instead of by URL, for a copy that is
     /// stored: the URL carries the account's key.
-    static func make(detail: MediaItemDetail, source: MediaSource, extras: PlaybackExtras,
+    nonisolated static func make(detail: MediaItemDetail, source: MediaSource, extras: PlaybackExtras,
                      sidecarSlots: Bool = false) -> PlexMetadata {
         let item = detail.item
         let durationSeconds = source.duration > 0 ? source.duration : item.runtime
@@ -121,7 +121,7 @@ enum ProviderPlaybackMetadata {
 
     /// The player tracks credits, recap and commercial markers by id, so each gets a unique
     /// negative one, clear of IntroDB's -900x range.
-    static func markers(from extras: PlaybackExtras) -> [PlexMarker] {
+    nonisolated static func markers(from extras: PlaybackExtras) -> [PlexMarker] {
         extras.markers.enumerated().map { i, marker in
             PlexMarker(id: -(1 + i), type: marker.kind.rawValue,
                        startTimeOffset: ms(marker.start), endTimeOffset: ms(marker.end))
@@ -144,7 +144,7 @@ enum ProviderPlaybackMetadata {
         )
     }
 
-    private static func ms(_ seconds: TimeInterval) -> Int {
+    nonisolated private static func ms(_ seconds: TimeInterval) -> Int {
         Int((seconds * 1000).rounded())
     }
 
@@ -152,7 +152,7 @@ enum ProviderPlaybackMetadata {
 
     /// VideoTrack carries no container index, so the video stream has none.
     /// Nothing joins on a video stream's index.
-    private static func videoStream(_ t: VideoTrack, ordinal: Int) -> PlexStream {
+    nonisolated private static func videoStream(_ t: VideoTrack, ordinal: Int) -> PlexStream {
         var primaries: String?
         var transfer: String?
         var doviProfile: Int?
@@ -170,7 +170,7 @@ enum ProviderPlaybackMetadata {
         )
     }
 
-    private static func audioStream(_ t: AudioTrack, ordinal: Int) -> PlexStream {
+    nonisolated private static func audioStream(_ t: AudioTrack, ordinal: Int) -> PlexStream {
         stream(
             id: t.id, ordinal: ordinal, type: 2, index: t.index, codec: t.codec, language: t.language,
             title: t.title, extendedTitle: t.extendedTitle, isDefault: t.isDefault,
@@ -181,7 +181,7 @@ enum ProviderPlaybackMetadata {
 
     /// Embedded tracks join the engine on `index`; sidecars have no index and
     /// carry their URL as `key`.
-    private static func subtitleStream(_ t: SubtitleTrack, ordinal: Int, slot: String?) -> PlexStream {
+    nonisolated private static func subtitleStream(_ t: SubtitleTrack, ordinal: Int, slot: String?) -> PlexStream {
         stream(
             id: t.id, ordinal: ordinal, type: 3, index: t.isEmbedded ? t.index : nil, codec: t.codec,
             language: t.language, title: t.title, extendedTitle: t.extendedTitle,
@@ -195,7 +195,7 @@ enum ProviderPlaybackMetadata {
     /// stream's ordinal, below -10_000_000: real ids are never negative and
     /// `PlexStream`'s own synthesized ids stay above -4_000_000, so no two
     /// streams share an id even when none has an index.
-    private static func stream(
+    nonisolated private static func stream(
         id: String, ordinal: Int, type: Int, index: Int?, codec: String, language: String? = nil,
         title: String? = nil, extendedTitle: String? = nil, isDefault: Bool,
         isForced: Bool = false, isSelected: Bool = false, hearingImpaired: Bool? = nil,

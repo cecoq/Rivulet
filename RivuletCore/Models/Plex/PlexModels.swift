@@ -14,7 +14,7 @@ import Foundation
 // MARK: - Plex API Configuration
 
 /// Plex API constants
-enum PlexAPI: Sendable {
+nonisolated enum PlexAPI: Sendable {
     static let baseUrl = "https://plex.tv"
     static let productName = "Rivulet"
 

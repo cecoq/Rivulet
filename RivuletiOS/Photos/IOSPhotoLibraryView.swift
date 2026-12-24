@@ -38,7 +38,7 @@ struct IOSPhotoLibraryView: View {
         self.showsAccount = showsAccount
         let query = PhotoPreferences.query(for: library, narrowedBy: memory?.query ?? .default)
         _query = State(initialValue: query)
-        let source = PhotoListing.source(for: library)
+        let source: PhotoListing.Source = PhotoListing.source(for: library)
         _model = StateObject(wrappedValue: PhotoListingModel(
             listing: PhotoListing(folder: folder?.ref, query: query, source: memory?.source(over: source) ?? source)))
     }

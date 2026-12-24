@@ -4,7 +4,7 @@
 import Foundation
 import CoreGraphics
 
-enum EPGImageKind: Sendable {
+nonisolated enum EPGImageKind: Sendable {
     case landscape  // ratio >= EPGImageClassifier.landscapeThreshold (16:9, 4:3)
     case portrait   // below it (2:3, 1:1)
 }
@@ -42,6 +42,15 @@ nonisolated final class EPGImageClassifier: @unchecked Sendable {
         return classifications[url]
     }
 
+    /// The locked mutation, extracted so `classify` (async) never calls
+    /// `lock()`/`unlock()` directly from an asynchronous context.
+    private func record(_ url: URL, _ kind: EPGImageKind) {
+        lock.lock()
+        defer { lock.unlock() }
+        if classifications.count >= Self.capacity { classifications.removeAll() }
+        classifications[url] = kind
+    }
+
     func isLandscape(_ url: URL?) -> Bool {
         kind(for: url) == .landscape
     }
@@ -60,10 +69,7 @@ nonisolated final class EPGImageClassifier: @unchecked Sendable {
         if let known = kind(for: url) { return known }
         guard let size = await loadSize(),
               let measured = Self.kind(width: size.width, height: size.height) else { return nil }
-        lock.lock()
-        if classifications.count >= Self.capacity { classifications.removeAll() }
-        classifications[url] = measured
-        lock.unlock()
+        record(url, measured)
         return measured
     }
 }

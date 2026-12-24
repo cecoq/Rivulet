@@ -45,7 +45,7 @@ nonisolated struct LegacyDownloadRecord: Decodable {
 
 extension MediaItem {
     /// The list item for a Plex download, from its (full) metadata.
-    static func plexDownloadCopy(_ meta: PlexMetadata, providerID: String) -> MediaItem {
+    nonisolated static func plexDownloadCopy(_ meta: PlexMetadata, providerID: String) -> MediaItem {
         PlexMediaMapper.item(meta, providerID: providerID, serverURL: "", authToken: "")
             .storedForDownload(providerID: providerID)
     }

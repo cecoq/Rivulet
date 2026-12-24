@@ -13,7 +13,7 @@
 
 import Foundation
 
-struct TMDBImagesResponse: Decodable, Sendable {
+nonisolated struct TMDBImagesResponse: Decodable, Sendable {
     let logos: [TMDBImageEntry]
     let backdrops: [TMDBImageEntry]
 
@@ -47,12 +47,12 @@ struct TMDBImageEntry: Decodable, Sendable {
 
 extension TMDBImagesResponse {
     /// Best logo in English; see `bestLogoPath(preferring:)`.
-    var bestLogoPath: String? { bestLogoPath(preferring: "en") }
+    nonisolated var bestLogoPath: String? { bestLogoPath(preferring: "en") }
 
     /// Best logo's relative path: one in `language` (ISO 639-1), else English, else
     /// language-agnostic (`iso_639_1` nil), else any, the highest `voteAverage` within a tier.
     /// Entries with a missing/empty `file_path` are skipped.
-    func bestLogoPath(preferring language: String) -> String? {
+    nonisolated func bestLogoPath(preferring language: String) -> String? {
         let candidates = logos.filter { ($0.filePath?.isEmpty == false) }
         guard !candidates.isEmpty else { return nil }
 
@@ -73,7 +73,7 @@ extension TMDBImagesResponse {
 
 extension TMDBImagesResponse {
     /// The best-voted backdrop with no language (`iso_639_1` null), i.e. no text; nil when none.
-    var bestTextlessBackdropPath: String? {
+    nonisolated var bestTextlessBackdropPath: String? {
         backdrops
             .filter { $0.iso6391 == nil && $0.filePath?.isEmpty == false }
             .max { ($0.voteAverage ?? 0) < ($1.voteAverage ?? 0) }?

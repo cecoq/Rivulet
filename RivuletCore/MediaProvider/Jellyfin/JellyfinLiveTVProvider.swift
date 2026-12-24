@@ -292,7 +292,7 @@ extension JellyfinLiveTVProvider: LiveTVRecordingProvider {
 
     /// `RecordingStatus`. Cancelled also marks a series airing the server
     /// skipped as a repeat.
-    private static func status(_ status: String?) -> LiveTVScheduledRecording.Status {
+    nonisolated private static func status(_ status: String?) -> LiveTVScheduledRecording.Status {
         switch status {
         case "InProgress": return .recording
         case "Completed": return .completed

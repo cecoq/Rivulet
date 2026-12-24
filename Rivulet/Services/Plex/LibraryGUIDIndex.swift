@@ -12,7 +12,7 @@
 import Foundation
 import os.log
 
-private let guidIndexLog = Logger(subsystem: "com.rivulet.app", category: "LibraryGUIDIndex")
+nonisolated private let guidIndexLog = Logger(subsystem: "com.rivulet.app", category: "LibraryGUIDIndex")
 
 extension Notification.Name {
     /// Posted on the main thread after `LibraryGUIDIndex.shared.replace(with:completeness:)`
