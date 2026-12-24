@@ -305,11 +305,11 @@ nonisolated extension PlexLiveTVChannel {
         if resultURL == nil {
             let failBreadcrumb = Breadcrumb(level: .error, category: "plex_livetv")
             failBreadcrumb.message = "Failed to build Plex transcode URL - URLComponents failed"
-            failBreadcrumb.data = [
+            SentryBridge.setData([
                 "channel_name": title,
                 "channel_key": key,
                 "server_url": serverURL
-            ]
+            ], on: failBreadcrumb)
             SentryBridge.addBreadcrumb(failBreadcrumb)
         }
 

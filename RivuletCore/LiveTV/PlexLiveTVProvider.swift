@@ -76,11 +76,11 @@ actor PlexLiveTVProvider: LiveTVProvider {
             // Log cache hit (GitHub #64 - DVB diagnostics)
             let breadcrumb = Breadcrumb(level: .info, category: "plex_livetv")
             breadcrumb.message = "Returning cached Live TV channels"
-            breadcrumb.data = [
+            SentryBridge.setData([
                 "channel_count": cachedChannels.count,
                 "cache_age_seconds": Int(Date().timeIntervalSince(lastFetch)),
                 "server_host": URL(string: serverURL)?.host ?? "unknown"
-            ]
+            ], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
 
             return cachedChannels
@@ -94,10 +94,10 @@ actor PlexLiveTVProvider: LiveTVProvider {
         // Log refresh start (GitHub #64 - DVB diagnostics)
         let startBreadcrumb = Breadcrumb(level: .info, category: "plex_livetv")
         startBreadcrumb.message = "Starting Plex Live TV channel refresh"
-        startBreadcrumb.data = [
+        SentryBridge.setData([
             "server_host": URL(string: serverURL)?.host ?? "unknown",
             "source_id": sourceId
-        ]
+        ], on: startBreadcrumb)
         SentryBridge.addBreadcrumb(startBreadcrumb)
 
         // First check capabilities
@@ -116,12 +116,12 @@ actor PlexLiveTVProvider: LiveTVProvider {
         // Log capabilities result (GitHub #64 - DVB diagnostics)
         let capsBreadcrumb = Breadcrumb(level: .info, category: "plex_livetv")
         capsBreadcrumb.message = "Plex Live TV capabilities checked"
-        capsBreadcrumb.data = [
+        SentryBridge.setData([
             "allow_tuners": caps.allowTuners,
             "live_tv_enabled": caps.liveTVEnabled,
             "has_dvr": caps.hasDVR,
             "server_host": URL(string: serverURL)?.host ?? "unknown"
-        ]
+        ], on: capsBreadcrumb)
         SentryBridge.addBreadcrumb(capsBreadcrumb)
 
         guard caps.liveTVEnabled else {
@@ -167,12 +167,12 @@ actor PlexLiveTVProvider: LiveTVProvider {
         let channelsNeedingTranscode = channels.count - channelsWithStreamURL
         let breakdownBreadcrumb = Breadcrumb(level: .info, category: "plex_livetv")
         breakdownBreadcrumb.message = "Plex Live TV channel refresh completed"
-        breakdownBreadcrumb.data = [
+        SentryBridge.setData([
             "total_channels": channels.count,
             "channels_with_stream_url": channelsWithStreamURL,
             "channels_needing_transcode": channelsNeedingTranscode,
             "server_host": URL(string: serverURL)?.host ?? "unknown"
-        ]
+        ], on: breakdownBreadcrumb)
         SentryBridge.addBreadcrumb(breakdownBreadcrumb)
 
         // Update cache
@@ -308,11 +308,11 @@ actor PlexLiveTVProvider: LiveTVProvider {
             // Log missing stream URL (GitHub #64 - DVB diagnostics)
             let breadcrumb = Breadcrumb(level: .warning, category: "plex_livetv")
             breadcrumb.message = "No stream URL available for channel"
-            breadcrumb.data = [
+            SentryBridge.setData([
                 "channel_name": channel.name,
                 "channel_id": channel.id,
                 "operation": "build_stream_url"
-            ]
+            ], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
 
             return nil
@@ -327,12 +327,12 @@ actor PlexLiveTVProvider: LiveTVProvider {
             // Log direct URL passthrough (GitHub #64 - DVB diagnostics)
             let breadcrumb = Breadcrumb(level: .info, category: "plex_livetv")
             breadcrumb.message = "Using direct stream URL (HDHomeRun)"
-            breadcrumb.data = [
+            SentryBridge.setData([
                 "channel_name": channel.name,
                 "channel_id": channel.id,
                 "stream_type": "hdhr_direct",
                 "url_host": originalURL.host ?? "unknown"
-            ]
+            ], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
 
             return originalURL
@@ -345,11 +345,11 @@ actor PlexLiveTVProvider: LiveTVProvider {
             // Log URL parsing failure (GitHub #64 - DVB diagnostics)
             let breadcrumb = Breadcrumb(level: .error, category: "plex_livetv")
             breadcrumb.message = "Failed to parse transcode URL components"
-            breadcrumb.data = [
+            SentryBridge.setData([
                 "channel_name": channel.name,
                 "channel_id": channel.id,
                 "original_url_path": originalURL.path
-            ]
+            ], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
 
             return originalURL
@@ -378,7 +378,7 @@ actor PlexLiveTVProvider: LiveTVProvider {
         // Log session ID regeneration (GitHub #64 - DVB diagnostics)
         let breadcrumb = Breadcrumb(level: .info, category: "plex_livetv")
         breadcrumb.message = "Generated fresh Plex transcode session"
-        breadcrumb.data = [
+        SentryBridge.setData([
             "channel_name": channel.name,
             "channel_id": channel.id,
             "stream_type": "plex_transcode",
@@ -386,7 +386,7 @@ actor PlexLiveTVProvider: LiveTVProvider {
             "new_session_id": String(newSessionId.prefix(8)),
             "url_host": newURL.host ?? "unknown",
             "url_path": newURL.path
-        ]
+        ], on: breadcrumb)
         SentryBridge.addBreadcrumb(breadcrumb)
 
         return newURL
@@ -483,13 +483,13 @@ actor PlexLiveTVProvider: LiveTVProvider {
 
         let breadcrumb = Breadcrumb(level: .info, category: "plex_livetv")
         breadcrumb.message = "Tuned live channel to /livetv/sessions"
-        breadcrumb.data = [
+        SentryBridge.setData([
             "channel_name": channel.name,
             "channel_id": channel.id,
             "dvr_key": dvrKey,
             "session_uuid": String(tune.sessionUUID.prefix(8)),
             "playback_route": decisionOutcome
-        ]
+        ], on: breadcrumb)
         SentryBridge.addBreadcrumb(breadcrumb)
 
         let url = directPlayKey.flatMap { directPlayURL(partKey: $0, tune: tune) }

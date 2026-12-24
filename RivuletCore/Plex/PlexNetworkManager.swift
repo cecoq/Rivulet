@@ -2505,14 +2505,14 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
             // Log capabilities check result (GitHub #64 - DVB diagnostics)
             let breadcrumb = Breadcrumb(level: .info, category: "plex_livetv")
             breadcrumb.message = "Live TV capabilities check completed"
-            breadcrumb.data = [
+            SentryBridge.setData([
                 "allow_tuners": hasDVRs,
                 "live_tv_enabled": hasDVRs,
                 "has_dvr": hasDVRs,
                 "dvr_count": dvrs.count,
                 "dvr_types": dvrs.compactMap { $0.make ?? $0.model }.joined(separator: ", "),
                 "server_host": URL(string: serverURL)?.host ?? "unknown"
-            ]
+            ], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
 
             return PlexLiveTVCapabilities(
@@ -2524,10 +2524,10 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
             // Log capability check failure (GitHub #64 - DVB diagnostics)
             let breadcrumb = Breadcrumb(level: .warning, category: "plex_livetv")
             breadcrumb.message = "Live TV capabilities check failed"
-            breadcrumb.data = [
+            SentryBridge.setData([
                 "error": error.localizedDescription,
                 "server_host": URL(string: serverURL)?.host ?? "unknown"
-            ]
+            ], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
 
             // If the endpoint fails, Live TV is not available
@@ -2569,11 +2569,11 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
             // Log missing DVR/lineup (GitHub #64 - DVB diagnostics)
             let breadcrumb = Breadcrumb(level: .warning, category: "plex_livetv")
             breadcrumb.message = "No DVR or lineup found for Live TV channels"
-            breadcrumb.data = [
+            SentryBridge.setData([
                 "server_host": URL(string: serverURL)?.host ?? "unknown",
                 "has_dvr_array": dvrContainer.MediaContainer.Dvr != nil,
                 "dvr_count": dvrContainer.MediaContainer.Dvr?.count ?? 0
-            ]
+            ], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
             return []
         }
@@ -2705,12 +2705,12 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
             guard let listing else {
                 let breadcrumb = Breadcrumb(level: .warning, category: "plex_livetv")
                 breadcrumb.message = "Channel fetch failed for one DVR; continuing with the rest"
-                breadcrumb.data = [
+                SentryBridge.setData([
                     "dvr_key": request.dvrKey,
                     "tuner_name": request.tunerName ?? "unnamed",
                     "provider_path": request.providerPath,
                     "dvr_count": dvrs.count
-                ]
+                ], on: breadcrumb)
                 SentryBridge.addBreadcrumb(breadcrumb)
                 continue
             }
@@ -2759,10 +2759,10 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
 
         let summaryBreadcrumb = Breadcrumb(level: .info, category: "plex_livetv")
         summaryBreadcrumb.message = "Live TV channel fetch completed"
-        summaryBreadcrumb.data = [
+        SentryBridge.setData([
             "total_channels": channels.count,
             "server_host": URL(string: serverURL)?.host ?? "unknown"
-        ]
+        ], on: summaryBreadcrumb)
         SentryBridge.addBreadcrumb(summaryBreadcrumb)
 
         return channels
@@ -2820,7 +2820,7 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
             // both mean the same thing here — no Favourites tab.
             let breadcrumb = Breadcrumb(level: .warning, category: "plex_livetv")
             breadcrumb.message = "Favourite channels unavailable"
-            breadcrumb.data = ["error": String(describing: error)]
+            SentryBridge.setData(["error": String(describing: error)], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
             return []
         }
@@ -2870,11 +2870,11 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
               let mediaContainer = root["MediaContainer"] as? [String: Any] else {
             let breadcrumb = Breadcrumb(level: .warning, category: "plex_livetv")
             breadcrumb.message = "Tune response was not JSON"
-            breadcrumb.data = [
+            SentryBridge.setData([
                 "dvr": dvrKey,
                 "channel": channelId,
                 "response_head": String(data: data.prefix(400), encoding: .utf8) ?? "n/a"
-            ]
+            ], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
             throw PlexAPIError.parsingError
         }
@@ -2885,12 +2885,12 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
             let serverMessage = String((mediaContainer["message"] as? String ?? "").prefix(200))
             let breadcrumb = Breadcrumb(level: .warning, category: "plex_livetv")
             breadcrumb.message = "Tune returned failure status"
-            breadcrumb.data = [
+            SentryBridge.setData([
                 "dvr": dvrKey,
                 "channel": channelId,
                 "status": status,
                 "server_message": serverMessage
-            ]
+            ], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
             throw PlexLiveTuneError(serverMessage: serverMessage)
         }
@@ -3014,12 +3014,12 @@ class PlexNetworkManager: NSObject, @unchecked Sendable {
             }
             let breadcrumb = Breadcrumb(level: .warning, category: "plex_livetv")
             breadcrumb.message = "Tune succeeded but no session key or Media uuid found"
-            breadcrumb.data = [
+            SentryBridge.setData([
                 "dvr": dvrKey,
                 "channel": channelId,
                 "media_container_keys": mediaContainer.keys.sorted().joined(separator: ","),
                 "response_head": String(data: data.prefix(800), encoding: .utf8) ?? "n/a"
-            ]
+            ], on: breadcrumb)
             SentryBridge.addBreadcrumb(breadcrumb)
             throw PlexAPIError.invalidResponse
         }

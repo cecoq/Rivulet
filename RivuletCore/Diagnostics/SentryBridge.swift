@@ -24,6 +24,12 @@ nonisolated enum SentryBridge {
     /// before any meaningful traffic, so the unsynchronized access is benign.
     nonisolated(unsafe) static var isActive = false
 
+    /// Sentry 9.38 deprecated the whole-dictionary `data` setter on breadcrumbs
+    /// in favor of the per-key API; feed the dictionary through here instead.
+    static func setData(_ data: [String: Any], on crumb: Breadcrumb) {
+        for (key, value) in data { crumb.setData(value: value, key: key) }
+    }
+
     /// Breadcrumbs only leave the device attached to an event, so info-and-up
     /// crumbs are mirrored as logs: a session with no error is still searchable.
     /// High-frequency crumbs (per remote press) stay `.debug` to skip the mirror.

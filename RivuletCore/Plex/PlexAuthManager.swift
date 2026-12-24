@@ -657,12 +657,12 @@ class PlexAuthManager: ObservableObject {
     private static func addConnectionTestBreadcrumb(urlString: String, outcome: String) {
         let breadcrumb = Breadcrumb(level: .debug, category: "plex_auth")
         breadcrumb.message = "Connection probe failed"
-        breadcrumb.data = [
+        SentryBridge.setData([
             "host": URL(string: urlString)?.host ?? "invalid-url",
             "port": URL(string: urlString)?.port ?? 0,
             "scheme": URL(string: urlString)?.scheme ?? "?",
             "outcome": outcome
-        ]
+        ], on: breadcrumb)
         SentryBridge.addBreadcrumb(breadcrumb)
     }
 
